@@ -6,7 +6,7 @@ Owner: Trent. Status: built in `landing.html` (PR #7, merged). Owner line moved 
 
 - Only `landing.html` changes. No edits to `styles.css`, `data.js`, `CLAUDE.md` or other pages.
 - Keep the shared parts exactly as they are: `<link rel="stylesheet" href="styles.css">` in `<head>`, the nav bar markup from `index.html`, and `<script src="data.js"></script>` at the end of `<body>`.
-- The page keeps an `<h1>` heading and an `Owner: Trent` line directly under the `<h1>`, the same spot and `.page__owner` style as `index.html` and `new-quote.html`.
+- The page keeps an `<h1>` heading and an `Owner: Trent` line at the top of `<main>`, just above the headline card, left-aligned in the same `.page__owner` markup and style as `index.html` and `new-quote.html`.
 - Page-specific styles go in one small `<style>` block in `<head>`, using only `styles.css` variables (`--color-*`, `--font-*`, `--radius`, `--radius-pill`, `--gutter`, `--max-width`). No new colours or fonts.
 - Reuse existing classes where they fit: `.page`, `.page__owner`, `.card`, `.btn`, `.btn--secondary`, `.badge`, `.muted`.
 - Feel: clean and simple, like Jobber's landscaping page, in our forest green and cream theme. No copied branding, images or text.
@@ -22,14 +22,16 @@ None. `data.js` has production rates and sample quotes, but no plans, prices or 
 ### 1. Nav bar
 Shared markup copied unchanged from `index.html`. No "Try it" is added here, since the nav must stay identical on every page.
 
-### 2. Headline (hero)
+### 2. Owner line
+- `<p class="page__owner">Owner: Trent</p>` as the first line in `<main>`, just above the headline card. Left-aligned, no extra styling, same as the other pages.
+
+### 3. Headline (hero)
 - `<h1>`: "Quote on the spot. No waiting on the owner."
-- `Owner: Trent` line (`.page__owner`) directly under the `<h1>`, as on the other pages. No extra styling.
 - Subheadline: "Crew leads snap a few photos, and Snap & Quote turns them into a priced time estimate in under a minute, using your own production rates."
 - Button: **Try it** (filled `.btn`) → `index.html`
 - Small line under the button: "Works in English and Spanish"
 
-### 3. Benefits (3 cards side by side)
+### 4. Benefits (3 cards side by side)
 Short titles plus one sentence each, written from the brief:
 1. No more site visits or late-night quoting for the owner.
 2. No more underbid jobs that run over hours: prices come from your own production rates.
@@ -37,7 +39,7 @@ Short titles plus one sentence each, written from the brief:
 
 No buttons.
 
-### 4. How it works (strip of 3 steps)
+### 5. How it works (strip of 3 steps)
 Numbered steps in a row (stacked on phones), each with a short line:
 1. Snap photos
 2. Review tasks
@@ -45,7 +47,7 @@ Numbered steps in a row (stacked on phones), each with a short line:
 
 No buttons.
 
-### 5. Pricing
+### 6. Pricing
 - Section heading, then one line above the cards: "Every plan works on any phone, in English and Spanish."
 - Three cards side by side; the middle one is highlighted (thicker green border, slightly raised) with a "Most popular" badge.
 
@@ -55,11 +57,11 @@ No buttons.
 | Pro (Most popular) | $199/mo | Everything in Crew, plus: up to 10 crew leads, approval queue, owner margin view | **Try it** (filled `.btn`) → `index.html` |
 | Fleet | $349/mo | Everything in Pro, plus: unlimited crews, Jobber/LMN export, estimated vs. actual hours | **Try it** (outlined `.btn--secondary`) → `index.html` |
 
-### 6. Closing strip
+### 7. Closing strip
 - Line: "Ready to stop waiting on the owner?"
 - Button: **Try it** (filled `.btn`) → `index.html`
 
-### 7. Script
+### 8. Script
 `<script src="data.js"></script>` at the end of `<body>`, unchanged.
 
 ## Every button
@@ -78,11 +80,11 @@ Nav links stay as they are (Home, Landing, New quote, Review, Price).
 
 1. Replace the placeholder in `<main>`, keeping the head, nav and `data.js` script exactly as they are.
 2. Add the `<style>` block with the layout pieces: hero spacing, 3-column grid (1 column on phones), steps strip, featured card, closing strip.
-3. Build the headline section with the Owner line, its button and the English/Spanish line.
+3. Add the Owner line above the headline card, then build the headline section with its button and the English/Spanish line.
 4. Build the three benefit cards.
 5. Build the How it works strip.
 6. Build the pricing intro line and three pricing cards, with Pro highlighted.
 7. Build the closing strip.
-8. Check: all 5 "Try it" buttons go to `index.html`, the nav matches `index.html` exactly, there's one `<h1>` and an Owner line directly under it, and only `landing.html` changed (`git status`).
+8. Check: all 5 "Try it" buttons go to `index.html`, the nav matches `index.html` exactly, there's one `<h1>` and an Owner line above the headline card, and only `landing.html` changed (`git status`).
 9. Screenshot at desktop and phone widths in a browser and share them with Trent. Nothing is committed yet.
 10. After Trent approves: commit, push `claude/optimistic-ptolemy-hbjg89`, and open a new pull request for `landing.html` (#4 is already merged).
