@@ -17,4 +17,7 @@ A: Yes, no changes: $95 per crew-hour, 35% margin, $1,500 limit, same 6 task typ
 A: Yes. About 6 quotes mostly high (0.80 to 0.97) with one task at 0.55 to 0.69; about 2 all high; about 2 with two or more tasks under 0.70. Low scores go on hard-to-see tasks (overgrowth clearing, leaf cleanup); mowing stays high.
 
 **Q5. How should customer names, addresses and photo labels look?**
+A: Yes. Customers stay "Sample Customer D, E…"; made-up streets in Springfield; photos are labels only (no image files); lawn sizes from 2,500 to 15,000 sq ft.
+
+**Q6. Add any new fields to each quote (for example a date or crew lead name), or keep exactly the fields that exist today?**
 A: _(waiting)_
