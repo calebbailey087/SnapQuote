@@ -30,6 +30,8 @@ Price = (crew-hours × $95 + materials) × 1.35. "Low" = tasks under 0.70 confid
 | Q-1009 | sent | 5,600 | Maintained | mowing, edging, mulch | ~$343 | 0 |
 | Q-1010 | approved | 11,000 | Overgrown | mowing, mulch, hedge, edging, overgrowth | ~$1,653 | 1 |
 
+_Note after building:_ price.html treats margin as a share of the customer price, cost ÷ (1 − 0.35), and rounds to $5, so its prices run higher than this table (Q-1003 shows $1,955, Q-1010 shows $1,885). The same 3 quotes are still over $1,500.
+
 Totals: 5 draft, 2 needs-approval, 2 sent, 1 approved. 3 quotes over $1,500 (Q-1003 and Q-1008 waiting; Q-1010 already approved by the owner). 2 quotes with nothing to check, 2 messy, 6 normal.
 
 Customers are "Sample Customer A" to "J" at made-up Springfield streets. Photos are labels only, 2 to 5 per quote.
@@ -46,3 +48,4 @@ None. data.js is a data file. What matters is that every field name stays the sa
 ## QA after merges
 - Check every link and button points to a page that exists. List anything broken; don't fix other people's files.
 - Known issue to report: review.html reads `?quote=` and price.html reads `?id=`, so links between them won't open the same quote (Caleb, Tyler).
+- price.html doesn't read a quote's `status`, so Q-1010 (already `approved`) still shows "Send for approval" (Tyler).

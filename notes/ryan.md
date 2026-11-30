@@ -23,3 +23,9 @@ A: Yes. Customers stay "Sample Customer D, E…"; made-up streets in Springfield
 A: Keep exactly today's fields. New fields wouldn't show anywhere without the page owners changing their code.
 
 Build plan: see `notes/ryan-plan.md`.
+
+## Step 4 · What I built (data.js)
+- 10 sample quotes (Q-1001 to Q-1010): 5 draft, 2 needs-approval, 2 sent, 1 approved. Rates and field names unchanged.
+- Q-1003, Q-1008 and Q-1010 are over the $1,500 limit, so "Send for approval" now shows on price.html.
+- Tested: every page loads with no JavaScript errors; the quote menus on review.html and price.html list all 10; Q-1003 shows $1,955 with "Over $1,500 limit" and the "check this" badges on 2 tasks.
+- QA list for teammates is in notes/ryan-plan.md.
