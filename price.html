@@ -5,6 +5,122 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snap &amp; Quote - Price</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Page-only styles for price.html. Shared styles live in styles.css (Ryan). */
+    .price-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    .price-hero__label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-bark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    .price-hero__total {
+      font-family: var(--font-heading);
+      font-size: 2.75rem;
+      font-weight: 700;
+      line-height: 1;
+      margin: 4px 0 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-hero__meta { margin: 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0 0;
+    }
+    @media (min-width: 600px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat {
+      background: var(--color-bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat dt { font-size: 0.8rem; color: var(--color-muted); }
+    .stat dd {
+      margin: 2px 0 0;
+      font-weight: 600;
+      font-size: 1.1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .margin-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .margin-presets .btn {
+      width: auto;
+      padding: 8px 18px;
+    }
+    .margin-presets .btn[aria-pressed="false"] {
+      background: transparent;
+      color: var(--color-primary);
+    }
+    .margin-custom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 220px;
+    }
+    .margin-custom input { margin-bottom: 0; }
+    .margin-custom span { font-weight: 600; }
+    .field-error {
+      color: var(--color-danger);
+      font-size: 0.9rem;
+      margin: 8px 0 0;
+    }
+
+    [hidden] { display: none !important; }
+
+    .table-wrap { overflow-x: auto; }
+    .table-wrap .badge { white-space: nowrap; }
+    /* On phones, show task, quantity, hours and cost; labor and materials fold into cost. */
+    @media (max-width: 599px) {
+      .table-wrap th:nth-child(4), .table-wrap td:nth-child(4),
+      .table-wrap th:nth-child(5), .table-wrap td:nth-child(5) { display: none; }
+      .table-wrap table { font-size: 0.9rem; }
+      .table-wrap th, .table-wrap td { padding: 8px 4px; }
+    }
+    tfoot td { font-weight: 600; border-bottom: 0; }
+
+    .notice {
+      border-left: 4px solid var(--color-danger);
+      background: #f6dcd8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .notice--waiting {
+      border-left-color: var(--color-accent);
+      background: #f6ead0;
+    }
+    .notice p { margin: 0; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .share-status { margin: 10px 0 0; min-height: 1.5em; }
+
+    .quote-picker { max-width: 360px; }
+  </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main">
@@ -24,9 +140,361 @@
     <h1>Price</h1>
     <p class="page__owner">Owner: Tyler</p>
 
-    <p class="muted">Placeholder. Screen 3 (Result): see the price, then share it with the customer or send it for approval if it's over the limit.</p>
+    <div class="quote-picker">
+      <label for="quote-select">Quote</label>
+      <select id="quote-select"></select>
+    </div>
+
+    <p id="job-summary" class="muted"></p>
+
+    <section class="card" aria-labelledby="price-heading">
+      <div class="price-hero">
+        <div>
+          <p id="price-heading" class="price-hero__label">Customer price</p>
+          <p id="price-total" class="price-hero__total" aria-live="polite">$0</p>
+        </div>
+        <p id="price-badge" class="price-hero__meta"></p>
+      </div>
+      <dl class="stats">
+        <div class="stat"><dt>Crew hours</dt><dd id="stat-hours">0</dd></div>
+        <div class="stat"><dt>Job cost</dt><dd id="stat-cost">$0</dd></div>
+        <div class="stat"><dt>Profit</dt><dd id="stat-profit">$0</dd></div>
+        <div class="stat"><dt>Margin</dt><dd id="stat-margin">0%</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="margin-heading">
+      <h2 id="margin-heading">Profit margin</h2>
+      <p class="muted">Profit as a share of the customer price. The price updates as you change it.</p>
+      <div class="margin-presets" role="group" aria-label="Preset margins">
+        <button type="button" class="btn" data-margin="25">25%</button>
+        <button type="button" class="btn" data-margin="35">35%</button>
+        <button type="button" class="btn" data-margin="45">45%</button>
+      </div>
+      <label for="margin-input">Custom margin</label>
+      <div class="margin-custom">
+        <input id="margin-input" type="number" inputmode="decimal" min="0" max="70" step="1" aria-describedby="margin-error">
+        <span aria-hidden="true">%</span>
+      </div>
+      <p id="margin-error" class="field-error" hidden>Enter a margin from 0% to 70%.</p>
+    </section>
+
+    <section class="card" aria-labelledby="breakdown-heading">
+      <h2 id="breakdown-heading">Breakdown</h2>
+      <p class="muted">Internal only. The customer sees tasks and the total.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Task</th>
+              <th scope="col" class="num">Quantity</th>
+              <th scope="col" class="num">Hours</th>
+              <th scope="col" class="num">Labor</th>
+              <th scope="col" class="num">Materials</th>
+              <th scope="col" class="num">Cost</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-body"></tbody>
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td></td>
+              <td class="num" id="foot-hours"></td>
+              <td class="num" id="foot-labor"></td>
+              <td class="num" id="foot-materials"></td>
+              <td class="num" id="foot-cost"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="muted" id="rate-note" style="margin: 12px 0 0;"></p>
+    </section>
+
+    <section class="card" aria-labelledby="next-heading">
+      <h2 id="next-heading">Next step</h2>
+      <div id="approval-notice" class="notice" hidden>
+        <p id="approval-text"></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-approval" hidden>Send for approval</button>
+        <button type="button" class="btn" id="btn-copy">Copy quote</button>
+        <a class="btn btn--secondary" id="btn-sms" href="#">Text</a>
+        <a class="btn btn--secondary" id="btn-email" href="#">Email</a>
+      </div>
+      <p id="share-status" class="share-status muted" role="status"></p>
+    </section>
   </main>
 
   <script src="data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var data = window.SnapQuoteData;
+      var rates = data.rates;
+      var LOW_CONFIDENCE = 0.7;
+      var MARGIN_MIN = 0;
+      var MARGIN_MAX = 70;
+      var STORAGE_KEY = "snapquote.price.margin";
+
+      var el = function (id) { return document.getElementById(id); };
+      var money = function (n, cents) {
+        return n.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+          minimumFractionDigits: cents ? 2 : 0,
+          maximumFractionDigits: cents ? 2 : 0
+        });
+      };
+      var esc = function (s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      };
+
+      function loadMargin() {
+        try {
+          var saved = parseFloat(localStorage.getItem(STORAGE_KEY));
+          if (saved >= MARGIN_MIN && saved <= MARGIN_MAX) return saved;
+        } catch (e) { /* storage unavailable */ }
+        return rates.marginPercent;
+      }
+      function saveMargin(m) {
+        try { localStorage.setItem(STORAGE_KEY, String(m)); } catch (e) { /* ignore */ }
+      }
+
+      var state = {
+        quote: null,
+        margin: loadMargin(),
+        waitingApproval: false,
+        lastPrice: null
+      };
+
+      // ---- Quote selection: ?id=Q-1001, falling back to the first sample quote ----
+      var select = el("quote-select");
+      data.quotes.forEach(function (q) {
+        var opt = document.createElement("option");
+        opt.value = q.id;
+        opt.textContent = q.id + " - " + q.address;
+        select.appendChild(opt);
+      });
+      var params = new URLSearchParams(location.search);
+      var startId = params.get("id");
+      state.quote = data.quotes.filter(function (q) { return q.id === startId; })[0] || data.quotes[0];
+      select.value = state.quote.id;
+
+      select.addEventListener("change", function () {
+        state.quote = data.quotes.filter(function (q) { return q.id === select.value; })[0];
+        state.waitingApproval = false;
+        state.lastPrice = null;
+        params.set("id", state.quote.id);
+        history.replaceState(null, "", "?" + params.toString());
+        render();
+      });
+
+      // ---- Pricing ----
+      function calculate(quote, marginPercent) {
+        var lines = quote.aiSuggested.map(function (t) {
+          var task = rates.tasks[t.taskType];
+          var hours = (t.quantity * task.minutesPerUnit) / 60;
+          var labor = hours * rates.crewHourlyRate;
+          var materials = t.quantity * task.materialPerUnit;
+          return {
+            label: task.label,
+            unit: task.unit,
+            quantity: t.quantity,
+            confidence: t.confidence,
+            hours: hours,
+            labor: labor,
+            materials: materials,
+            cost: labor + materials
+          };
+        });
+        var sum = function (key) {
+          return lines.reduce(function (acc, l) { return acc + l[key]; }, 0);
+        };
+        var cost = sum("cost");
+        // True margin: profit is a share of price, so price = cost / (1 - margin).
+        var rawPrice = cost / (1 - marginPercent / 100);
+        var price = Math.round(rawPrice / 5) * 5;
+        return {
+          lines: lines,
+          hours: sum("hours"),
+          labor: sum("labor"),
+          materials: sum("materials"),
+          cost: cost,
+          price: price,
+          profit: price - cost,
+          actualMargin: price > 0 ? ((price - cost) / price) * 100 : 0,
+          overLimit: price > rates.approvalLimit
+        };
+      }
+
+      // ---- Margin control ----
+      var presetButtons = Array.prototype.slice.call(document.querySelectorAll("[data-margin]"));
+      var marginInput = el("margin-input");
+      var marginError = el("margin-error");
+
+      function setMargin(m) {
+        state.margin = m;
+        saveMargin(m);
+        render();
+      }
+
+      presetButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          marginError.hidden = true;
+          setMargin(parseFloat(btn.getAttribute("data-margin")));
+        });
+      });
+
+      marginInput.addEventListener("input", function () {
+        var m = parseFloat(marginInput.value);
+        var valid = !isNaN(m) && m >= MARGIN_MIN && m <= MARGIN_MAX;
+        marginError.hidden = valid || marginInput.value === "";
+        marginInput.setAttribute("aria-invalid", valid ? "false" : "true");
+        if (valid) setMargin(m);
+      });
+      marginInput.addEventListener("blur", function () {
+        marginInput.value = state.margin;
+        marginError.hidden = true;
+        marginInput.setAttribute("aria-invalid", "false");
+      });
+
+      // ---- Share text ----
+      function quoteText(quote, result) {
+        var out = [
+          "Quote " + quote.id,
+          quote.address,
+          "",
+          "Work included:"
+        ];
+        result.lines.forEach(function (l) {
+          out.push("- " + l.label + " (" + l.quantity.toLocaleString("en-US") + " " + l.unit + ")");
+        });
+        out.push("", "Total: " + money(result.price));
+        return out.join("\n");
+      }
+
+      // ---- Render ----
+      var result;
+      function render() {
+        var quote = state.quote;
+        result = calculate(quote, state.margin);
+
+        if (state.lastPrice !== null && state.lastPrice !== result.price) {
+          state.waitingApproval = false;
+        }
+        state.lastPrice = result.price;
+
+        el("job-summary").textContent =
+          quote.address + " · " + quote.lawnSqFt.toLocaleString("en-US") + " sq ft lawn · " +
+          quote.condition + " · " + quote.photos.length + " photos";
+
+        el("price-total").textContent = money(result.price);
+        el("price-badge").innerHTML = result.overLimit
+          ? '<span class="badge badge--over">Over ' + esc(money(rates.approvalLimit)) + ' limit</span>'
+          : '<span class="badge">Within limit</span>';
+        el("stat-hours").textContent = result.hours.toFixed(1);
+        el("stat-cost").textContent = money(result.cost);
+        el("stat-profit").textContent = money(result.profit);
+        el("stat-margin").textContent = result.actualMargin.toFixed(1) + "%";
+
+        presetButtons.forEach(function (btn) {
+          var on = parseFloat(btn.getAttribute("data-margin")) === state.margin;
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (document.activeElement !== marginInput) marginInput.value = state.margin;
+
+        el("breakdown-body").innerHTML = result.lines.map(function (l) {
+          var flag = l.confidence < LOW_CONFIDENCE
+            ? ' <span class="badge badge--ai" title="AI confidence ' + Math.round(l.confidence * 100) +
+              '% - check this task">AI ' + Math.round(l.confidence * 100) + "%</span>"
+            : "";
+          return "<tr>" +
+            "<td>" + esc(l.label) + flag + "</td>" +
+            '<td class="num">' + l.quantity.toLocaleString("en-US") + " " + esc(l.unit) + "</td>" +
+            '<td class="num">' + l.hours.toFixed(2) + "</td>" +
+            '<td class="num">' + money(l.labor, true) + "</td>" +
+            '<td class="num">' + money(l.materials, true) + "</td>" +
+            '<td class="num">' + money(l.cost, true) + "</td>" +
+            "</tr>";
+        }).join("");
+        el("foot-hours").textContent = result.hours.toFixed(2);
+        el("foot-labor").textContent = money(result.labor, true);
+        el("foot-materials").textContent = money(result.materials, true);
+        el("foot-cost").textContent = money(result.cost, true);
+        el("rate-note").textContent =
+          "Crew rate " + money(rates.crewHourlyRate, true) + " per crew-hour. Price rounded to the nearest $5.";
+
+        // Approval and sharing
+        var notice = el("approval-notice");
+        var approvalBtn = el("btn-approval");
+        var blocked = result.overLimit;
+        notice.hidden = !result.overLimit;
+        notice.className = state.waitingApproval ? "notice notice--waiting" : "notice";
+        el("approval-text").textContent = state.waitingApproval
+          ? "Waiting for owner approval. You can share the quote once it's approved."
+          : "This price is over the " + money(rates.approvalLimit) +
+            " approval limit. Send it to the owner before sharing it with the customer.";
+        approvalBtn.hidden = !result.overLimit;
+        approvalBtn.disabled = state.waitingApproval;
+        approvalBtn.textContent = state.waitingApproval ? "Sent for approval" : "Send for approval";
+
+        var text = quoteText(quote, result);
+        var copyBtn = el("btn-copy");
+        var sms = el("btn-sms");
+        var email = el("btn-email");
+        copyBtn.disabled = blocked;
+        [sms, email].forEach(function (a) {
+          if (blocked) {
+            a.setAttribute("aria-disabled", "true");
+            a.removeAttribute("href");
+            a.style.opacity = "0.5";
+          } else {
+            a.removeAttribute("aria-disabled");
+            a.style.opacity = "";
+          }
+        });
+        if (!blocked) {
+          sms.href = "sms:?&body=" + encodeURIComponent(text);
+          email.href = "mailto:?subject=" + encodeURIComponent("Your lawn care quote (" + quote.id + ")") +
+            "&body=" + encodeURIComponent(text);
+        }
+        el("share-status").textContent = "";
+      }
+
+      el("btn-approval").addEventListener("click", function () {
+        state.waitingApproval = true;
+        render();
+        el("share-status").textContent = "Sent to the owner for approval.";
+      });
+
+      el("btn-copy").addEventListener("click", function () {
+        var text = quoteText(state.quote, result);
+        var status = el("share-status");
+        var done = function () { status.textContent = "Quote copied. Paste it into a text or email."; };
+        var fallback = function () {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { status.textContent = "Couldn't copy. Select the details and copy them manually."; }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>
