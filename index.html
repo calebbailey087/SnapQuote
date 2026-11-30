@@ -5,6 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snap &amp; Quote - Home</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Page-only styles for index.html. Shared styles live in styles.css (Ryan). */
+    .lead {
+      font-size: 1.1rem;
+      max-width: 40em;
+    }
+    .cta {
+      margin: 8px 0 24px;
+    }
+    .steps-list {
+      margin: 0;
+      padding-left: 1.4em;
+    }
+    .steps-list strong {
+      display: block;
+    }
+    .rates {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0;
+    }
+    .rates div {
+      background: var(--color-sage);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .rates dt {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+    .rates dd {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    #sample-quotes td:first-child,
+    #sample-quotes .badge {
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      .rates { grid-template-columns: 1fr; }
+      .hide-narrow { display: none; }
+    }
+  </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main">
@@ -24,18 +74,95 @@
     <h1>Snap &amp; Quote</h1>
     <p class="page__owner">Owner: Benjamin</p>
 
-    <p>Give customers an accurate, profitable price on the spot. Crew leads snap job photos, and the AI turns them into suggested tasks and quantities priced from your company's own production rates.</p>
+    <p class="lead">Give the customer an accurate, profitable price on site in about a minute, without calling the office. Snap a few photos, check the suggested work, and the price comes from your company's own production rates.</p>
+
+    <p class="cta"><a class="btn" href="new-quote.html">Start a new quote</a></p>
 
     <div class="card">
-      <h2>The quote flow</h2>
-      <ol class="stack">
-        <li><a href="new-quote.html">New quote</a>: enter the address, lawn size and condition, and snap photos.</li>
-        <li><a href="review.html">Review</a>: check the AI-suggested tasks and quantities, and edit any that are off.</li>
-        <li><a href="price.html">Price</a>: see the price, then share it with the customer or send it for approval.</li>
+      <h2>How it works</h2>
+      <ol class="steps-list stack">
+        <li><strong>New quote</strong> Enter the customer, address, lawn size and condition, and snap up to 6 photos.</li>
+        <li><strong>Review the work</strong> Flip through the photos and check the suggested tasks. Switch off what isn't needed and fix quantities with − and +.</li>
+        <li><strong>Price</strong> See the price and crew time. Text it to the customer, or send it to the office if it's over the approval limit.</li>
       </ol>
+    </div>
+
+    <div class="card">
+      <h2>Pricing rules</h2>
+      <p class="muted">From your company's production rates.</p>
+      <dl class="rates">
+        <div><dt>Crew rate</dt><dd id="rate-crew">–</dd></div>
+        <div><dt>Target margin</dt><dd id="rate-margin">–</dd></div>
+        <div><dt>Office approval over</dt><dd id="rate-limit">–</dd></div>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h2>Sample quotes</h2>
+      <p class="muted">Fake sample data for trying out the app.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Quote</th>
+              <th scope="col">Customer</th>
+              <th scope="col" class="hide-narrow">Address</th>
+              <th scope="col" class="num">Lawn (sq ft)</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="sample-quotes"></tbody>
+        </table>
+      </div>
     </div>
   </main>
 
   <script src="data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var data = window.SnapQuoteData;
+      if (!data) return;
+      var rates = data.rates;
+
+      function money(n) {
+        return "$" + Math.round(n).toLocaleString("en-US");
+      }
+
+      function cell(text, className) {
+        var td = document.createElement("td");
+        if (className) td.className = className;
+        td.textContent = text;
+        return td;
+      }
+
+      document.getElementById("rate-crew").textContent = money(rates.crewHourlyRate) + "/hr";
+      document.getElementById("rate-margin").textContent = rates.marginPercent + "%";
+      document.getElementById("rate-limit").textContent = money(rates.approvalLimit);
+
+      var STATUS = {
+        "draft": { label: "Draft", className: "badge" },
+        "needs-approval": { label: "Needs approval", className: "badge badge--over" }
+      };
+
+      var tbody = document.getElementById("sample-quotes");
+      data.quotes.forEach(function (q) {
+        var tr = document.createElement("tr");
+        tr.appendChild(cell(q.id));
+        tr.appendChild(cell(q.customer));
+        tr.appendChild(cell(q.address, "hide-narrow"));
+        tr.appendChild(cell(q.lawnSqFt.toLocaleString("en-US"), "num"));
+        var status = STATUS[q.status] || { label: q.status, className: "badge" };
+        var td = document.createElement("td");
+        var badge = document.createElement("span");
+        badge.className = status.className;
+        badge.textContent = status.label;
+        td.appendChild(badge);
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
+    })();
+  </script>
 </body>
 </html>
