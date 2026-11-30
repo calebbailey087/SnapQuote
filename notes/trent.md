@@ -69,4 +69,4 @@ It uses the shared nav, `styles.css` and `data.js`, with a small `<style>` block
 - **Colours and fonts are still a first pass:** `styles.css` says they need confirming before launch.
 - **CLAUDE.md still names Ryan as the integrator** instead of Caleb; Caleb is fixing it.
 - **The English/Spanish claim is copy only.** The page itself is English only.
-- **The Owner line follow-up ([PR #9](https://github.com/calebbailey087/SnapQuote/pull/9)) is open,** waiting for review and merge. (PR #7 is merged.)
+- **The left-aligned Owner line is waiting for review.** [PR #7](https://github.com/calebbailey087/SnapQuote/pull/7) (the page) and [PR #9](https://github.com/calebbailey087/SnapQuote/pull/9) (Owner line moved to the top, centred under the headline) are merged. Moving it above the headline card is in a newer pull request that still needs review and merge.
