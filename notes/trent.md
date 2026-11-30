@@ -39,3 +39,34 @@ Options: (a) all plans, under the headline button and on each card, (b) all plan
 Options: (a) build and show screenshots, no commit, (b) same, then after approval commit, push and open a new PR, (c) build, commit and push right away.
 
 **Answer:** (b). But don't build yet: first log these questions here and write a build plan in `notes/trent-plan.md`.
+
+## Landing page: build log
+
+### What I built
+`landing.html`, the landing page for owners of 10–40 person lawn companies deciding whether to try Snap & Quote ([PR #7](https://github.com/calebbailey087/SnapQuote/pull/7)). Top to bottom:
+- **Headline:** "Quote on the spot. No waiting on the owner.", the subheadline, a **Try it** button and "Works in English and Spanish".
+- **Three benefits:** no more site visits, no more underbids, you stay in control.
+- **How it works:** Snap photos → Review tasks → Send the price.
+- **Pricing:** "Every plan works on any phone, in English and Spanish.", then Crew $99/mo, Pro $199/mo (highlighted, "Most popular") and Fleet $349/mo, each with a **Try it** button.
+- **Closing strip:** "Ready to stop waiting on the owner?" with a final **Try it**.
+- **Footer:** "Owner: Trent".
+
+It uses the shared nav, `styles.css` and `data.js`, with a small `<style>` block in `landing.html` that only uses `styles.css` variables. After the first review I moved the Owner line to the footer and added two lines to the Crew card.
+
+### How I tested it
+- Opened the page in Chromium (Playwright) and took full-page screenshots at desktop (1280px) and phone (iPhone 13) widths, then reviewed them.
+- Checked that all five **Try it** buttons link to `index.html`.
+- Checked that the page has no horizontal scroll at phone width and that cards and steps stack into one column.
+- Compared the nav markup with `index.html`: identical.
+- Checked there is one `<h1>` and an "Owner: Trent" line.
+- Checked with `git status` that only `landing.html` and my notes files changed.
+
+### Unfinished
+- **"Try it" goes to the home page.** All buttons link to `index.html`; there's no sign-up or trial flow yet.
+- **Pricing is in the page, not `data.js`.** Plans and prices are written into `landing.html` because `data.js` has no plan data. If prices change they must be edited there, or moved into `data.js` by Caleb.
+- **No real screenshots or photos** of the app on the page yet.
+- **Not tested on real phones,** only in a desktop browser emulating one, and not checked with a screen reader.
+- **Colours and fonts are still a first pass:** `styles.css` says they need confirming before launch.
+- **CLAUDE.md still names Ryan as the integrator** instead of Caleb; Caleb is fixing it.
+- **The English/Spanish claim is copy only.** The page itself is English only.
+- **PR #7 is open,** waiting for review and merge.

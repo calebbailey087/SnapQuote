@@ -1,12 +1,12 @@
 # landing.html build plan
 
-Owner: Trent. Status: plan only, no code written yet.
+Owner: Trent. Status: built in `landing.html` (PR #7).
 
 ## Ground rules
 
 - Only `landing.html` changes. No edits to `styles.css`, `data.js`, `CLAUDE.md` or other pages.
 - Keep the shared parts exactly as they are: `<link rel="stylesheet" href="styles.css">` in `<head>`, the nav bar markup from `index.html`, and `<script src="data.js"></script>` at the end of `<body>`.
-- The page keeps an `<h1>` heading and an `Owner: Trent` line.
+- The page keeps an `<h1>` heading and an `Owner: Trent` line, placed in a small footer at the bottom of the page.
 - Page-specific styles go in one small `<style>` block in `<head>`, using only `styles.css` variables (`--color-*`, `--font-*`, `--radius`, `--radius-pill`, `--gutter`, `--max-width`). No new colours or fonts.
 - Reuse existing classes where they fit: `.page`, `.page__owner`, `.card`, `.btn`, `.btn--secondary`, `.badge`, `.muted`.
 - Feel: clean and simple, like Jobber's landscaping page, in our forest green and cream theme. No copied branding, images or text.
@@ -24,7 +24,6 @@ Shared markup copied unchanged from `index.html`. No "Try it" is added here, sin
 
 ### 2. Headline (hero)
 - `<h1>`: "Quote on the spot. No waiting on the owner."
-- `Owner: Trent` line (`.page__owner`), kept small and muted.
 - Subheadline: "Crew leads snap a few photos, and Snap & Quote turns them into a priced time estimate in under a minute, using your own production rates."
 - Button: **Try it** (filled `.btn`) → `index.html`
 - Small line under the button: "Works in English and Spanish"
@@ -51,7 +50,7 @@ No buttons.
 
 | Card | Price | Features | Button |
 | --- | --- | --- | --- |
-| Crew | $99/mo | Up to 3 crew leads | **Try it** (outlined `.btn--secondary`) → `index.html` |
+| Crew | $99/mo | Photo quotes in under a minute, prices from your own production rates, up to 3 crew leads | **Try it** (outlined `.btn--secondary`) → `index.html` |
 | Pro (Most popular) | $199/mo | Everything in Crew, plus: up to 10 crew leads, approval queue, owner margin view | **Try it** (filled `.btn`) → `index.html` |
 | Fleet | $349/mo | Everything in Pro, plus: unlimited crews, Jobber/LMN export, estimated vs. actual hours | **Try it** (outlined `.btn--secondary`) → `index.html` |
 
@@ -59,7 +58,10 @@ No buttons.
 - Line: "Ready to stop waiting on the owner?"
 - Button: **Try it** (filled `.btn`) → `index.html`
 
-### 7. Script
+### 7. Footer
+- `Owner: Trent` (`.page__owner`), small and centred, above a thin divider.
+
+### 8. Script
 `<script src="data.js"></script>` at the end of `<body>`, unchanged.
 
 ## Every button
@@ -82,7 +84,7 @@ Nav links stay as they are (Home, Landing, New quote, Review, Price).
 4. Build the three benefit cards.
 5. Build the How it works strip.
 6. Build the pricing intro line and three pricing cards, with Pro highlighted.
-7. Build the closing strip.
-8. Check: all 5 "Try it" buttons go to `index.html`, the nav matches `index.html` exactly, there's one `<h1>` and an Owner line, and only `landing.html` changed (`git status`).
+7. Build the closing strip and the footer with the Owner line.
+8. Check: all 5 "Try it" buttons go to `index.html`, the nav matches `index.html` exactly, there's one `<h1>` and an Owner line in the footer, and only `landing.html` changed (`git status`).
 9. Screenshot at desktop and phone widths in a browser and share them with Trent. Nothing is committed yet.
 10. After Trent approves: commit, push `claude/optimistic-ptolemy-hbjg89`, and open a new pull request for `landing.html` (#4 is already merged).
