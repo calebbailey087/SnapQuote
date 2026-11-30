@@ -5,6 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snap &amp; Quote - Review</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Review screen only. Shared styles belong in styles.css (Ryan). */
+    .review-table input[type="number"] {
+      width: 110px;
+      margin: 0;
+      padding: 6px 8px;
+      text-align: right;
+    }
+    .review-table td.task-name small {
+      display: block;
+      color: var(--color-muted);
+    }
+    .review-table tr.is-edited td {
+      background: #fbf6e6;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .summary-row:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .photo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .photo-list li {
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--color-sage);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .notice {
+      margin-top: 12px;
+      color: var(--color-muted);
+    }
+  </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main">
@@ -24,9 +76,206 @@
     <h1>Review</h1>
     <p class="page__owner">Owner: Caleb</p>
 
-    <p class="muted">Placeholder. Screen 2 (Core job): check the AI-suggested tasks and quantities, and edit any that are off.</p>
+    <div class="card">
+      <label for="quote-select">Quote</label>
+      <select id="quote-select"></select>
+
+      <div id="job-details" class="stack"></div>
+    </div>
+
+    <div class="card">
+      <h2>AI-suggested tasks</h2>
+      <p class="muted">Check each quantity against the photos. Edit any that are off. Edited rows are highlighted.</p>
+      <div style="overflow-x: auto;">
+        <table class="review-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th class="num">AI qty</th>
+              <th class="num">Your qty</th>
+              <th class="num">Est. cost</th>
+            </tr>
+          </thead>
+          <tbody id="task-rows"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn--secondary" id="reset-btn">Reset to AI suggestions</button>
+      </div>
+      <p class="notice" id="status-line"></p>
+    </div>
+
+    <div class="card">
+      <h2>Estimate</h2>
+      <div class="summary-row"><span>Labor (crew time)</span><span id="sum-labor">$0.00</span></div>
+      <div class="summary-row"><span>Materials</span><span id="sum-materials">$0.00</span></div>
+      <div class="summary-row"><span>Estimated price (with margin)</span><span id="sum-price">$0.00</span></div>
+      <div class="actions">
+        <a class="btn" id="continue-btn" href="price.html">Continue to price</a>
+      </div>
+    </div>
   </main>
 
   <script src="data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var data = window.SnapQuoteData;
+      var rates = data.rates;
+      var quotes = data.quotes;
+
+      var quoteSelect = document.getElementById("quote-select");
+      var jobDetails = document.getElementById("job-details");
+      var taskRows = document.getElementById("task-rows");
+      var resetBtn = document.getElementById("reset-btn");
+      var statusLine = document.getElementById("status-line");
+      var continueBtn = document.getElementById("continue-btn");
+
+      var money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+      var number = new Intl.NumberFormat("en-US");
+
+      var current = null;   // selected quote
+      var edits = {};       // taskIndex -> edited quantity
+
+      function esc(text) {
+        var div = document.createElement("div");
+        div.textContent = String(text);
+        return div.innerHTML;
+      }
+
+      // Quote from the URL (?quote=Q-1002) if present, else the first one.
+      function initialQuoteId() {
+        var match = /[?&]quote=([^&]+)/.exec(window.location.search);
+        return match ? decodeURIComponent(match[1]) : quotes[0].id;
+      }
+
+      function findQuote(id) {
+        for (var i = 0; i < quotes.length; i++) {
+          if (quotes[i].id === id) return quotes[i];
+        }
+        return quotes[0];
+      }
+
+      function taskCost(task, qty) {
+        var rate = rates.tasks[task.taskType];
+        if (!rate) return { labor: 0, materials: 0 };
+        var labor = (qty * rate.minutesPerUnit / 60) * rates.crewHourlyRate;
+        var materials = qty * rate.materialPerUnit;
+        return { labor: labor, materials: materials };
+      }
+
+      function qtyFor(index, task) {
+        return Object.prototype.hasOwnProperty.call(edits, index) ? edits[index] : task.quantity;
+      }
+
+      function renderDetails() {
+        var photos = current.photos.map(function (p) {
+          return "<li>" + esc(p.label) + "</li>";
+        }).join("");
+        jobDetails.innerHTML =
+          "<p><strong>" + esc(current.customer) + "</strong><br>" + esc(current.address) + "</p>" +
+          "<p>Lawn: " + number.format(current.lawnSqFt) + " sq ft &middot; Condition: " + esc(current.condition) + "</p>" +
+          "<p class=\"muted\" style=\"margin-bottom: 4px;\">Photos (" + current.photos.length + ")</p>" +
+          "<ul class=\"photo-list\">" + photos + "</ul>";
+      }
+
+      function renderTasks() {
+        var html = "";
+        current.aiSuggested.forEach(function (task, index) {
+          var rate = rates.tasks[task.taskType] || { label: task.taskType, unit: "" };
+          var qty = qtyFor(index, task);
+          var edited = Object.prototype.hasOwnProperty.call(edits, index) && edits[index] !== task.quantity;
+          var cost = taskCost(task, qty);
+          var total = cost.labor + cost.materials;
+          html +=
+            "<tr class=\"" + (edited ? "is-edited" : "") + "\">" +
+              "<td class=\"task-name\">" + esc(rate.label) +
+                "<small>" + esc(rate.unit) + " &middot; confidence " + Math.round(task.confidence * 100) + "%" +
+                (task.confidence < 0.7 ? " &middot; <span class=\"badge badge--ai\">check this</span>" : "") +
+                "</small></td>" +
+              "<td class=\"num\">" + number.format(task.quantity) + "</td>" +
+              "<td class=\"num\"><input type=\"number\" min=\"0\" step=\"1\" data-index=\"" + index +
+                "\" value=\"" + qty + "\" aria-label=\"Quantity for " + esc(rate.label) + "\"></td>" +
+              "<td class=\"num\">" + money.format(total) + "</td>" +
+            "</tr>";
+        });
+        taskRows.innerHTML = html;
+      }
+
+      function renderSummary() {
+        var labor = 0, materials = 0;
+        current.aiSuggested.forEach(function (task, index) {
+          var cost = taskCost(task, qtyFor(index, task));
+          labor += cost.labor;
+          materials += cost.materials;
+        });
+        var cost = labor + materials;
+        var price = cost * (1 + rates.marginPercent / 100);
+        document.getElementById("sum-labor").textContent = money.format(labor);
+        document.getElementById("sum-materials").textContent = money.format(materials);
+        document.getElementById("sum-price").textContent = money.format(price);
+
+        var editedCount = Object.keys(edits).filter(function (k) {
+          return edits[k] !== current.aiSuggested[k].quantity;
+        }).length;
+        var note = editedCount === 0
+          ? "No changes yet. The AI suggestions are being used as-is."
+          : editedCount + " task" + (editedCount === 1 ? "" : "s") + " edited.";
+        if (price > rates.approvalLimit) {
+          note += " This quote is over the " + money.format(rates.approvalLimit) + " limit and will need approval.";
+        }
+        statusLine.textContent = note;
+
+        continueBtn.href = "price.html?quote=" + encodeURIComponent(current.id);
+      }
+
+      function render() {
+        renderDetails();
+        renderTasks();
+        renderSummary();
+      }
+
+      function loadQuote(id) {
+        current = findQuote(id);
+        edits = {};
+        quoteSelect.value = current.id;
+        render();
+      }
+
+      // Populate the quote picker.
+      quoteSelect.innerHTML = quotes.map(function (q) {
+        return "<option value=\"" + esc(q.id) + "\">" + esc(q.id + " - " + q.address) + "</option>";
+      }).join("");
+
+      quoteSelect.addEventListener("change", function () {
+        loadQuote(quoteSelect.value);
+      });
+
+      taskRows.addEventListener("input", function (event) {
+        var input = event.target;
+        if (!input.matches("input[data-index]")) return;
+        var index = Number(input.getAttribute("data-index"));
+        var value = parseInt(input.value, 10);
+        if (isNaN(value) || value < 0) {
+          delete edits[index];
+        } else {
+          edits[index] = value;
+        }
+        renderTasks();
+        renderSummary();
+        // Keep focus in the same input after the table re-renders.
+        var again = taskRows.querySelector("input[data-index='" + index + "']");
+        if (again) again.focus();
+      });
+
+      resetBtn.addEventListener("click", function () {
+        edits = {};
+        render();
+      });
+
+      loadQuote(initialQuoteId());
+    })();
+  </script>
 </body>
 </html>
