@@ -5,6 +5,329 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snap &amp; Quote - New quote</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Page-only styles for new-quote.html. Shared styles live in styles.css (Ryan). */
+
+    /* .btn sets display, so make the hidden attribute win. */
+    [hidden] { display: none !important; }
+
+    .steps {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+    .steps li {
+      flex: 1;
+      padding-top: 6px;
+      border-top: 4px solid var(--color-border);
+    }
+    .steps li[aria-current="step"] {
+      border-top-color: var(--color-accent);
+      color: var(--color-text);
+      font-weight: 600;
+    }
+    .steps li.is-done { border-top-color: var(--color-moss); }
+
+    .step-heading:focus { outline: none; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    .actions .btn:only-child { margin-left: auto; }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      margin: -8px 0 12px;
+    }
+    .error-summary {
+      border: 2px solid var(--color-danger);
+      background: #f6dcd8;
+      color: var(--color-danger);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+    .error-summary ul { margin: 4px 0 0; padding-left: 20px; }
+    [aria-invalid="true"] { border-color: var(--color-danger); }
+
+    fieldset {
+      border: 0;
+      margin: 0 0 12px;
+      padding: 0;
+    }
+    legend {
+      font-weight: 600;
+      margin-bottom: 4px;
+      padding: 0;
+    }
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .choice {
+      position: relative;
+      margin: 0;
+    }
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+    }
+    .choice span {
+      display: block;
+      text-align: center;
+      font-weight: 600;
+      padding: 12px 6px;
+      border: 2px solid var(--color-border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .choice input:checked + span {
+      border-color: var(--color-primary);
+      background: var(--color-sage);
+    }
+    .choice input:focus-visible + span {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 1px;
+    }
+
+    .photo-pick {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .photo-pick input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .photo-pick:focus-within {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0;
+    }
+    .thumbs li {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--color-sage);
+    }
+    .thumbs img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumbs button {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(29, 42, 32, 0.8);
+      color: #ffffff;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .carousel__frame {
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--color-sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 0 12px;
+      touch-action: pan-y;
+    }
+    .carousel__frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel__placeholder {
+      text-align: center;
+      color: var(--color-bark);
+      font-weight: 600;
+      padding: 16px;
+    }
+    .carousel__controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .carousel__controls .btn {
+      width: auto;
+      padding: 8px 18px;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .task {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .task:last-child { border-bottom: 0; }
+    .task__name { font-weight: 600; }
+    .task__meta { font-size: 0.85rem; color: var(--color-muted); }
+    .task.is-off .task__name,
+    .task.is-off .task__meta { opacity: 0.5; }
+    .task__qty {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .task__qty input {
+      width: 7.5em;
+      margin: 0;
+      text-align: center;
+    }
+    .task__qty input:disabled { opacity: 0.5; }
+    .task__qty .muted { white-space: nowrap; }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border-radius: 50%;
+      border: 2px solid var(--color-primary);
+      background: #ffffff;
+      color: var(--color-primary);
+      font: inherit;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .icon-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .icon-btn:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .switch input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 48px;
+      height: 28px;
+      margin: 0;
+      padding: 0;
+      flex: none;
+      border-radius: 999px;
+      border: 0;
+      background: var(--color-border);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .switch input::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .switch input:checked { background: var(--color-primary); }
+    .switch input:checked::after { transform: translateX(20px); }
+
+    .price {
+      text-align: center;
+    }
+    .price__label {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      margin: 0;
+    }
+    .price__amount {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--color-primary);
+      margin: 4px 0 8px;
+    }
+    .price__time { margin: 0 0 8px; }
+
+    .owner-figures {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 16px;
+      margin: 16px 0 0;
+    }
+    .owner-figures dt { color: var(--color-muted); }
+    .owner-figures dd {
+      margin: 0;
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .owner-figures .is-total {
+      border-top: 1px solid var(--color-border);
+      padding-top: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .price__amount { font-size: 3rem; }
+      .actions { flex-direction: column-reverse; }
+    }
+  </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main">
@@ -24,9 +347,523 @@
     <h1>New quote</h1>
     <p class="page__owner">Owner: Steven</p>
 
-    <p class="muted">Placeholder. Screen 1 (Start): enter the address, lawn size and condition, and snap photos.</p>
+    <ol class="steps" aria-label="Quote steps">
+      <li data-step-marker="1" aria-current="step">1. New quote</li>
+      <li data-step-marker="2">2. Review the work</li>
+      <li data-step-marker="3">3. Price</li>
+    </ol>
+
+    <!-- Step 1: New quote -->
+    <section id="step-1" data-step="1" aria-labelledby="step-1-heading">
+      <h2 id="step-1-heading" class="step-heading" tabindex="-1">New quote</h2>
+
+      <div id="form-errors" class="error-summary" role="alert" hidden></div>
+
+      <form id="quote-form" novalidate>
+        <div class="card">
+          <label for="sample">Start from a sample quote (demo)</label>
+          <select id="sample" name="sample">
+            <option value="">None, I'll fill it in</option>
+          </select>
+          <p class="hint">Sample data is fake. It fills the form and the suggested tasks.</p>
+
+          <label for="customer">Customer</label>
+          <input id="customer" name="customer" type="text" autocomplete="off" required>
+
+          <label for="address">Address</label>
+          <input id="address" name="address" type="text" autocomplete="off" required>
+
+          <label for="lawn">Lawn size (sq ft)</label>
+          <input id="lawn" name="lawn" type="number" inputmode="numeric" min="1" step="1" required>
+
+          <fieldset id="condition-group">
+            <legend>Lawn condition</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="condition" value="Maintained"><span>Well kept</span></label>
+              <label class="choice"><input type="radio" name="condition" value="Overgrown"><span>Needs work</span></label>
+              <label class="choice"><input type="radio" name="condition" value="Heavy"><span>Overgrown</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="card">
+          <h3>Photos</h3>
+          <p class="hint" style="margin-top:0">Up to 6. Photos stay on this phone and are not uploaded.</p>
+          <label class="btn btn--secondary photo-pick">
+            <span id="photo-pick-label">Add photos</span>
+            <input id="photos" type="file" accept="image/*" multiple>
+          </label>
+          <p id="photo-count" class="muted" aria-live="polite">0 of 6 photos</p>
+          <ul id="thumbs" class="thumbs" aria-label="Selected photos"></ul>
+          <p id="sample-photos" class="hint" hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Analyze photos</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 2: Review the work -->
+    <section id="step-2" data-step="2" aria-labelledby="step-2-heading" hidden>
+      <h2 id="step-2-heading" class="step-heading" tabindex="-1">Review the work</h2>
+
+      <div class="card" aria-roledescription="carousel" aria-label="Job photos">
+        <div id="carousel-frame" class="carousel__frame" aria-live="polite"></div>
+        <div class="carousel__controls">
+          <button type="button" id="photo-prev" class="btn btn--secondary" aria-label="Previous photo">Prev</button>
+          <span id="photo-counter" class="muted">1 of 1</span>
+          <button type="button" id="photo-next" class="btn btn--secondary" aria-label="Next photo">Next</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Suggested tasks</h3>
+        <p class="hint" style="margin-top:0">Turn off anything that isn't needed, and fix quantities that look off.</p>
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn--secondary" data-back="1">Back</button>
+        <button type="button" id="calculate" class="btn">Calculate price</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Price -->
+    <section id="step-3" data-step="3" aria-labelledby="step-3-heading" hidden>
+      <h2 id="step-3-heading" class="step-heading" tabindex="-1">Price</h2>
+
+      <div class="card price" aria-live="polite">
+        <p class="price__label" id="price-for"></p>
+        <p class="price__amount" id="price-amount">$0</p>
+        <p class="price__time">Crew time: <strong id="crew-time">0 min</strong></p>
+        <span id="over-badge" class="badge badge--over" hidden>Over $1,500: needs office approval</span>
+      </div>
+
+      <div class="card">
+        <label class="switch">
+          <input type="checkbox" id="owner-view" role="switch" aria-controls="owner-figures">
+          Owner view
+        </label>
+        <dl id="owner-figures" class="owner-figures" hidden>
+          <dt>Labor</dt><dd id="fig-labor"></dd>
+          <dt>Materials</dt><dd id="fig-materials"></dd>
+          <dt class="is-total">Total cost</dt><dd class="is-total" id="fig-cost"></dd>
+          <dt>Profit</dt><dd id="fig-profit"></dd>
+          <dt>Margin</dt><dd id="fig-margin"></dd>
+        </dl>
+      </div>
+
+      <div class="card" id="office-notes-card" hidden>
+        <label for="office-notes">Notes for the office</label>
+        <textarea id="office-notes" rows="4"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn--secondary" data-back="2">Back</button>
+        <a id="text-customer" class="btn" href="#">Text the customer</a>
+        <a id="send-office" class="btn" href="approvals.html" hidden>Send to office</a>
+      </div>
+    </section>
   </main>
 
   <script src="data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var data = window.SnapQuoteData;
+      var rates = data.rates;
+      var MAX_PHOTOS = 6;
+
+      // Lawn condition: values match data.js, labels and labor multipliers come from the brief.
+      var CONDITIONS = {
+        Maintained: { label: "Well kept", multiplier: 1.0 },
+        Overgrown:  { label: "Needs work", multiplier: 1.15 },
+        Heavy:      { label: "Overgrown", multiplier: 1.3 }
+      };
+      // Tasks whose labor the condition multiplies. The brief also names weeding, which data.js has no rate for.
+      var CONDITION_TASKS = ["mowing", "hedgeTrimming"];
+      // How much one tap of - or + changes a quantity, by unit.
+      var STEP_BY_UNIT = { "sq ft": 50, "lin ft": 5 };
+
+      var state = {
+        step: 1,
+        sample: null,      // the sample quote from data.js, if one was picked
+        photos: [],        // { id, url, name } for photos Luis added
+        photoIndex: 0,
+        tasks: [],         // { taskType, quantity, confidence, on }
+        nextPhotoId: 1
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      function money(n) {
+        return "$" + Math.round(n).toLocaleString("en-US");
+      }
+
+      function roundTo5(n) {
+        return Math.round(n / 5) * 5;
+      }
+
+      function formatMinutes(min) {
+        var total = Math.round(min);
+        var h = Math.floor(total / 60);
+        var m = total % 60;
+        if (h === 0) return m + " min";
+        return h + " hr" + (m ? " " + m + " min" : "");
+      }
+
+      // ---------- Steps ----------
+
+      function goTo(step) {
+        state.step = step;
+        [1, 2, 3].forEach(function (n) {
+          $("step-" + n).hidden = n !== step;
+          var marker = document.querySelector('[data-step-marker="' + n + '"]');
+          if (n === step) marker.setAttribute("aria-current", "step");
+          else marker.removeAttribute("aria-current");
+          marker.classList.toggle("is-done", n < step);
+        });
+        window.scrollTo(0, 0);
+        $("step-" + step + "-heading").focus();
+      }
+
+      document.querySelectorAll("[data-back]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          goTo(Number(btn.getAttribute("data-back")));
+        });
+      });
+
+      // ---------- Step 1: form ----------
+
+      var sampleSelect = $("sample");
+      data.quotes.forEach(function (q) {
+        sampleSelect.appendChild(el("option", { value: q.id }, q.id + " · " + q.customer));
+      });
+
+      sampleSelect.addEventListener("change", function () {
+        var quote = data.quotes.filter(function (q) { return q.id === sampleSelect.value; })[0] || null;
+        state.sample = quote;
+        if (quote) {
+          $("customer").value = quote.customer;
+          $("address").value = quote.address;
+          $("lawn").value = quote.lawnSqFt;
+          var radio = document.querySelector('input[name="condition"][value="' + quote.condition + '"]');
+          if (radio) radio.checked = true;
+        }
+        renderSamplePhotos();
+      });
+
+      function renderSamplePhotos() {
+        var note = $("sample-photos");
+        if (state.sample && state.photos.length === 0) {
+          note.textContent = "Using the sample's photo labels: " +
+            state.sample.photos.map(function (p) { return p.label; }).join(", ") + ".";
+          note.hidden = false;
+        } else {
+          note.hidden = true;
+        }
+      }
+
+      $("photos").addEventListener("change", function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        var room = MAX_PHOTOS - state.photos.length;
+        files.slice(0, room).forEach(function (file) {
+          state.photos.push({ id: state.nextPhotoId++, url: URL.createObjectURL(file), name: file.name });
+        });
+        e.target.value = "";
+        renderThumbs(files.length > room ? "Only 6 photos fit. The extra ones weren't added." : "");
+      });
+
+      function renderThumbs(message) {
+        var list = $("thumbs");
+        list.textContent = "";
+        state.photos.forEach(function (photo, i) {
+          var li = el("li");
+          li.appendChild(el("img", { src: photo.url, alt: "Photo " + (i + 1) }));
+          var remove = el("button", { type: "button", "aria-label": "Remove photo " + (i + 1) }, "×");
+          remove.addEventListener("click", function () {
+            URL.revokeObjectURL(photo.url);
+            state.photos = state.photos.filter(function (p) { return p.id !== photo.id; });
+            renderThumbs("");
+          });
+          li.appendChild(remove);
+          list.appendChild(li);
+        });
+        var count = state.photos.length + " of " + MAX_PHOTOS + " photos";
+        $("photo-count").textContent = message ? count + ". " + message : count;
+        var full = state.photos.length >= MAX_PHOTOS;
+        $("photos").disabled = full;
+        $("photo-pick-label").textContent = full ? "6 photos added" : "Add photos";
+        renderSamplePhotos();
+      }
+
+      function selectedCondition() {
+        var checked = document.querySelector('input[name="condition"]:checked');
+        return checked ? checked.value : "";
+      }
+
+      function validate() {
+        var errors = [];
+        function check(id, ok, message) {
+          var field = $(id);
+          field.setAttribute("aria-invalid", ok ? "false" : "true");
+          if (!ok) errors.push({ id: id, message: message });
+        }
+        check("customer", $("customer").value.trim() !== "", "Enter the customer's name.");
+        check("address", $("address").value.trim() !== "", "Enter the address.");
+        var lawn = Number($("lawn").value);
+        check("lawn", lawn > 0, "Enter the lawn size in square feet.");
+        if (!selectedCondition()) errors.push({ id: "condition-group", message: "Pick the lawn condition." });
+        if (state.photos.length === 0 && !state.sample) {
+          errors.push({ id: "photos", message: "Add at least one photo." });
+        }
+        return errors;
+      }
+
+      function showErrors(errors) {
+        var box = $("form-errors");
+        box.textContent = "";
+        if (!errors.length) {
+          box.hidden = true;
+          return;
+        }
+        box.appendChild(el("strong", null, "Check these before analyzing:"));
+        var ul = el("ul");
+        errors.forEach(function (err) { ul.appendChild(el("li", null, err.message)); });
+        box.appendChild(ul);
+        box.hidden = false;
+        var first = $(errors[0].id);
+        var focusTarget = first.tagName === "FIELDSET" ? first.querySelector("input") : first;
+        focusTarget.focus();
+      }
+
+      $("quote-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var errors = validate();
+        showErrors(errors);
+        if (errors.length) return;
+        suggestTasks();
+        state.photoIndex = 0;
+        renderCarousel();
+        renderTasks();
+        goTo(2);
+      });
+
+      // ---------- Step 2: suggested tasks ----------
+
+      // There is no real AI yet: suggestions come from a sample quote in data.js.
+      // Uses the picked sample, or else the sample with the same lawn condition.
+      function suggestTasks() {
+        var condition = selectedCondition();
+        var source = state.sample ||
+          data.quotes.filter(function (q) { return q.condition === condition; })[0] ||
+          data.quotes[0];
+        var lawn = Number($("lawn").value);
+        state.tasks = source.aiSuggested
+          .filter(function (s) { return rates.tasks[s.taskType]; })
+          .map(function (s) {
+            return {
+              taskType: s.taskType,
+              quantity: s.taskType === "mowing" ? lawn : s.quantity,
+              confidence: s.confidence,
+              on: true
+            };
+          });
+      }
+
+      function carouselPhotos() {
+        if (state.photos.length) {
+          return state.photos.map(function (p, i) { return { url: p.url, label: "Photo " + (i + 1) }; });
+        }
+        return (state.sample ? state.sample.photos : []).map(function (p) { return { url: null, label: p.label }; });
+      }
+
+      function renderCarousel() {
+        var photos = carouselPhotos();
+        var frame = $("carousel-frame");
+        frame.textContent = "";
+        var count = photos.length;
+        if (!count) {
+          frame.appendChild(el("p", { "class": "carousel__placeholder" }, "No photos"));
+        } else {
+          var photo = photos[state.photoIndex];
+          if (photo.url) {
+            frame.appendChild(el("img", { src: photo.url, alt: photo.label + " of " + count }));
+          } else {
+            frame.appendChild(el("p", { "class": "carousel__placeholder" }, "Sample photo: " + photo.label));
+          }
+        }
+        $("photo-counter").textContent = count ? (state.photoIndex + 1) + " of " + count : "0 of 0";
+        $("photo-prev").disabled = state.photoIndex <= 0;
+        $("photo-next").disabled = state.photoIndex >= count - 1;
+      }
+
+      function movePhoto(delta) {
+        var count = carouselPhotos().length;
+        var next = state.photoIndex + delta;
+        if (next < 0 || next >= count) return;
+        state.photoIndex = next;
+        renderCarousel();
+      }
+
+      $("photo-prev").addEventListener("click", function () { movePhoto(-1); });
+      $("photo-next").addEventListener("click", function () { movePhoto(1); });
+
+      var touchStartX = null;
+      $("carousel-frame").addEventListener("touchstart", function (e) {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      $("carousel-frame").addEventListener("touchend", function (e) {
+        if (touchStartX == null) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 40) movePhoto(dx < 0 ? 1 : -1);
+      });
+
+      function renderTasks() {
+        var list = $("task-list");
+        list.textContent = "";
+        state.tasks.forEach(function (task, i) {
+          var rate = rates.tasks[task.taskType];
+          var step = STEP_BY_UNIT[rate.unit] || 1;
+          var nameId = "task-name-" + i;
+
+          var li = el("li", { "class": "task" + (task.on ? "" : " is-off") });
+
+          var switchLabel = el("label", { "class": "switch" });
+          var toggle = el("input", { type: "checkbox", role: "switch", "aria-labelledby": nameId });
+          toggle.checked = task.on;
+          switchLabel.appendChild(toggle);
+          li.appendChild(switchLabel);
+
+          var info = el("div");
+          info.appendChild(el("div", { "class": "task__name", id: nameId }, rate.label));
+          var meta = el("div", { "class": "task__meta" });
+          meta.appendChild(el("span", { "class": "badge badge--ai" }, "AI " + Math.round(task.confidence * 100) + "%"));
+          meta.appendChild(document.createTextNode(" " + rate.unit + ", ± " + step + " per tap"));
+          info.appendChild(meta);
+          li.appendChild(info);
+
+          var qty = el("div", { "class": "task__qty" });
+          var minus = el("button", { type: "button", "class": "icon-btn", "aria-label": "Less " + rate.label }, "−");
+          var input = el("input", {
+            type: "number", inputmode: "numeric", min: "0", step: String(step),
+            "aria-label": rate.label + " quantity in " + rate.unit
+          });
+          input.value = task.quantity;
+          var plus = el("button", { type: "button", "class": "icon-btn", "aria-label": "More " + rate.label }, "+");
+          qty.appendChild(minus);
+          qty.appendChild(input);
+          qty.appendChild(plus);
+          qty.appendChild(el("span", { "class": "muted" }, rate.unit));
+          li.appendChild(qty);
+
+          function sync() {
+            input.value = task.quantity;
+            input.disabled = !task.on;
+            minus.disabled = !task.on || task.quantity <= 0;
+            plus.disabled = !task.on;
+            li.classList.toggle("is-off", !task.on);
+            updateCalculateButton();
+          }
+
+          toggle.addEventListener("change", function () { task.on = toggle.checked; sync(); });
+          minus.addEventListener("click", function () { task.quantity = Math.max(0, task.quantity - step); sync(); });
+          plus.addEventListener("click", function () { task.quantity += step; sync(); });
+          input.addEventListener("change", function () {
+            var n = Math.round(Number(input.value));
+            task.quantity = isFinite(n) && n > 0 ? n : 0;
+            sync();
+          });
+
+          list.appendChild(li);
+          sync();
+        });
+        updateCalculateButton();
+      }
+
+      function updateCalculateButton() {
+        var anyOn = state.tasks.some(function (t) { return t.on && t.quantity > 0; });
+        $("calculate").disabled = !anyOn;
+      }
+
+      $("calculate").addEventListener("click", function () {
+        renderPrice();
+        goTo(3);
+      });
+
+      // ---------- Step 3: price ----------
+
+      // Every number comes from SnapQuoteData.rates; only the condition multipliers are from the brief.
+      function priceQuote() {
+        var multiplier = (CONDITIONS[selectedCondition()] || { multiplier: 1 }).multiplier;
+        var minutes = 0;
+        var materials = 0;
+        state.tasks.forEach(function (task) {
+          if (!task.on || task.quantity <= 0) return;
+          var rate = rates.tasks[task.taskType];
+          var m = task.quantity * rate.minutesPerUnit;
+          if (CONDITION_TASKS.indexOf(task.taskType) !== -1) m *= multiplier;
+          minutes += m;
+          materials += task.quantity * rate.materialPerUnit;
+        });
+        var labor = minutes / 60 * rates.crewHourlyRate;
+        var cost = labor + materials;
+        var price = roundTo5(cost / (1 - rates.marginPercent / 100));
+        var profit = price - cost;
+        return {
+          minutes: minutes,
+          labor: labor,
+          materials: materials,
+          cost: cost,
+          price: price,
+          profit: profit,
+          margin: price > 0 ? profit / price * 100 : 0,
+          over: price > rates.approvalLimit
+        };
+      }
+
+      function renderPrice() {
+        var q = priceQuote();
+        var customer = $("customer").value.trim();
+        var address = $("address").value.trim();
+
+        $("price-for").textContent = customer + " · " + address;
+        $("price-amount").textContent = money(q.price);
+        $("crew-time").textContent = formatMinutes(q.minutes);
+
+        $("fig-labor").textContent = money(q.labor);
+        $("fig-materials").textContent = money(q.materials);
+        $("fig-cost").textContent = money(q.cost);
+        $("fig-profit").textContent = money(q.profit);
+        $("fig-margin").textContent = Math.round(q.margin) + "%";
+
+        $("over-badge").textContent = "Over " + money(rates.approvalLimit) + ": needs office approval";
+        $("over-badge").hidden = !q.over;
+        $("office-notes-card").hidden = !q.over;
+        $("send-office").hidden = !q.over;
+        $("text-customer").hidden = q.over;
+
+        var message = "Hi " + customer + ", here is your lawn care quote for " + address +
+          ": " + money(q.price) + ". Reply YES to book.";
+        $("text-customer").href = "sms:?&body=" + encodeURIComponent(message);
+      }
+
+      $("owner-view").addEventListener("change", function () {
+        $("owner-figures").hidden = !$("owner-view").checked;
+      });
+
+      renderThumbs("");
+    })();
+  </script>
 </body>
 </html>
