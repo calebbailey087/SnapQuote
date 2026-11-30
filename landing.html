@@ -5,6 +5,209 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snap &amp; Quote - Landing</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Landing page only. Uses styles.css variables; no new colours or fonts. */
+    .landing section {
+      margin-top: 48px;
+    }
+
+    .landing .hero {
+      margin-top: 8px;
+      padding: 40px 32px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      max-width: 18ch;
+      margin: 0 auto 0.4em;
+    }
+
+    .landing-footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px var(--gutter) 32px;
+      border-top: 1px solid var(--color-border);
+      text-align: center;
+    }
+
+    .landing-footer .page__owner {
+      margin: 0;
+    }
+
+    .hero__sub {
+      font-size: 1.15rem;
+      color: var(--color-muted);
+      max-width: 40em;
+      margin: 0 auto 24px;
+    }
+
+    .hero__lang {
+      margin: 12px 0 0;
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .grid--3 {
+      display: grid;
+      gap: var(--gutter);
+      grid-template-columns: 1fr;
+    }
+
+    .grid--3 > .card {
+      margin-bottom: 0;
+    }
+
+    .benefit h3 {
+      border-bottom: 3px solid var(--color-accent);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .benefit p {
+      margin: 0;
+      color: var(--color-muted);
+    }
+
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--color-sage);
+      border-radius: var(--radius);
+    }
+
+    .steps li::before {
+      content: counter(step);
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      background: var(--color-primary);
+      color: var(--color-bg);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .steps strong {
+      display: block;
+      font-family: var(--font-heading);
+    }
+
+    .steps span {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+
+    .pricing__intro {
+      text-align: center;
+      color: var(--color-muted);
+      margin: -8px 0 24px;
+    }
+
+    .plan {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .plan__price {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .plan__price span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-muted);
+    }
+
+    .plan ul {
+      margin: 0 0 20px;
+      padding-left: 1.2em;
+      flex: 1;
+    }
+
+    .plan li + li {
+      margin-top: 6px;
+    }
+
+    .plan .btn {
+      text-align: center;
+    }
+
+    .plan--featured {
+      border: 2px solid var(--color-primary);
+      box-shadow: 0 8px 24px rgba(29, 42, 32, 0.12);
+    }
+
+    .plan--featured .badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-primary-dark);
+      white-space: nowrap;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--color-sage);
+      border-radius: var(--radius);
+    }
+
+    @media (min-width: 720px) {
+      .grid--3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .plan--featured {
+        transform: translateY(-8px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .landing .hero {
+        padding: 28px 20px;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .landing section {
+        margin-top: 36px;
+      }
+
+      .plan--featured {
+        margin-top: 8px;
+      }
+    }
+  </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main">
@@ -20,12 +223,90 @@
     </div>
   </nav>
 
-  <main class="page">
-    <h1>Landing</h1>
-    <p class="page__owner">Owner: Trent</p>
+  <main class="page landing">
+    <section class="hero">
+      <h1>Quote on the spot. No waiting on the owner.</h1>
+      <p class="hero__sub">Crew leads snap a few photos, and Snap &amp; Quote turns them into a priced time estimate in under a minute, using your own production rates.</p>
+      <a class="btn" href="index.html">Try it</a>
+      <p class="hero__lang">Works in English and Spanish</p>
+    </section>
 
-    <p class="muted">Placeholder. Replace with the landing page content.</p>
+    <section aria-labelledby="benefits-title">
+      <h2 class="section-title" id="benefits-title">Save the owner's time and the crew's hours</h2>
+      <div class="grid--3">
+        <div class="card benefit">
+          <h3>No more site visits</h3>
+          <p>Crews price the job while they're on site. No more owner drive-bys or quoting at night.</p>
+        </div>
+        <div class="card benefit">
+          <h3>No more underbids</h3>
+          <p>Prices come from your own production rates, so jobs stop running over hours.</p>
+        </div>
+        <div class="card benefit">
+          <h3>You stay in control</h3>
+          <p>Set approval limits, and see margins your crews can't.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <h2 class="section-title" id="how-title">How it works</h2>
+      <ol class="steps grid--3">
+        <li><div><strong>Snap photos</strong><span>Mulch beds, hedges, overgrowth.</span></div></li>
+        <li><div><strong>Review tasks</strong><span>Check the suggested tasks and quantities.</span></div></li>
+        <li><div><strong>Send the price</strong><span>Share it, or send it for approval.</span></div></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="pricing-title">
+      <h2 class="section-title" id="pricing-title">Pricing</h2>
+      <p class="pricing__intro">Every plan works on any phone, in English and Spanish.</p>
+      <div class="grid--3">
+        <div class="card plan">
+          <h3>Crew</h3>
+          <p class="plan__price">$99<span>/mo</span></p>
+          <ul>
+            <li>Photo quotes in under a minute</li>
+            <li>Prices from your own production rates</li>
+            <li>Up to 3 crew leads</li>
+          </ul>
+          <a class="btn btn--secondary" href="index.html">Try it</a>
+        </div>
+        <div class="card plan plan--featured">
+          <span class="badge">Most popular</span>
+          <h3>Pro</h3>
+          <p class="plan__price">$199<span>/mo</span></p>
+          <ul>
+            <li>Everything in Crew, plus:</li>
+            <li>Up to 10 crew leads</li>
+            <li>Approval queue</li>
+            <li>Owner margin view</li>
+          </ul>
+          <a class="btn" href="index.html">Try it</a>
+        </div>
+        <div class="card plan">
+          <h3>Fleet</h3>
+          <p class="plan__price">$349<span>/mo</span></p>
+          <ul>
+            <li>Everything in Pro, plus:</li>
+            <li>Unlimited crews</li>
+            <li>Jobber/LMN export</li>
+            <li>Estimated vs. actual hours</li>
+          </ul>
+          <a class="btn btn--secondary" href="index.html">Try it</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>Ready to stop waiting on the owner?</h2>
+      <a class="btn" href="index.html">Try it</a>
+    </section>
   </main>
+
+  <footer class="landing-footer">
+    <p class="page__owner">Owner: Trent</p>
+  </footer>
 
   <script src="data.js"></script>
 </body>
