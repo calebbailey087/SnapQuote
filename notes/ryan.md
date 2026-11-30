@@ -14,4 +14,7 @@ _QA note:_ review.html reads `?quote=` but price.html reads `?id=`, so a link fr
 A: Yes, no changes: $95 per crew-hour, 35% margin, $1,500 limit, same 6 task types. review.html and price.html are already built on these numbers.
 
 **Q4. How should AI confidence be mixed? (Both pages flag anything under 0.70 as "check this".)**
+A: Yes. About 6 quotes mostly high (0.80 to 0.97) with one task at 0.55 to 0.69; about 2 all high; about 2 with two or more tasks under 0.70. Low scores go on hard-to-see tasks (overgrowth clearing, leaf cleanup); mowing stays high.
+
+**Q5. How should customer names, addresses and photo labels look?**
 A: _(waiting)_
