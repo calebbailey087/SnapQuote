@@ -43,6 +43,32 @@
       font-weight: 700;
       color: var(--color-primary);
     }
+    .benefits {
+      margin-bottom: 16px;
+    }
+    .benefits .card {
+      margin-bottom: 0;
+    }
+    .benefits h3 {
+      color: var(--color-primary);
+    }
+    .benefits p {
+      margin: 0;
+    }
+    .site-footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px var(--gutter) 32px;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+    .site-footer p {
+      margin: 0 0 6px;
+    }
+    @media (min-width: 720px) {
+      .grid--3 { grid-template-columns: repeat(3, 1fr); }
+    }
     .table-wrap {
       overflow-x: auto;
     }
@@ -78,6 +104,26 @@
 
     <p class="cta"><a class="btn" href="new-quote.html">Start a new quote</a></p>
 
+    <section class="benefits grid grid--3" aria-label="Why crews use it">
+      <div class="card">
+        <h3>Quote on the spot</h3>
+        <p>Crew leads price the job while they're still at the property, so the customer can say yes before the truck leaves.</p>
+      </div>
+      <div class="card">
+        <h3>Profitable every time</h3>
+        <p>Every price comes from your own crew rate, production times and target margin, not a guess.</p>
+      </div>
+      <div class="card">
+        <h3>The owner stays in control</h3>
+        <p>Big jobs go to the office for approval, and Owner view shows the cost and profit behind each price.</p>
+      </div>
+    </section>
+
+    <div class="card">
+      <h2>Who it's for</h2>
+      <p>Residential lawn and landscape maintenance companies with 10 to 40 people. Crew leads build the quote on their phone, and owners set the rates and approve the big jobs.</p>
+    </div>
+
     <div class="card">
       <h2>How it works</h2>
       <ol class="steps-list stack">
@@ -98,8 +144,8 @@
     </div>
 
     <div class="card">
-      <h2>Sample quotes</h2>
-      <p class="muted">Fake sample data for trying out the app.</p>
+      <h2>Recent quotes</h2>
+      <p class="muted">Sample data for trying out the app. These customers aren't real.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -115,7 +161,14 @@
         </table>
       </div>
     </div>
+
+    <p class="cta"><a class="btn" href="new-quote.html">Start a new quote</a></p>
   </main>
+
+  <footer class="site-footer">
+    <p>Snap &amp; Quote: fast, profitable quotes for lawn and landscape crews.</p>
+    <p>All customers, addresses and photos in this app are fake sample data.</p>
+  </footer>
 
   <script src="data.js"></script>
   <script>
