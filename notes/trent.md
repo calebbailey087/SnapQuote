@@ -44,21 +44,20 @@ Options: (a) build and show screenshots, no commit, (b) same, then after approva
 
 ### What I built
 `landing.html`, the landing page for owners of 10–40 person lawn companies deciding whether to try Snap & Quote ([PR #7](https://github.com/calebbailey087/SnapQuote/pull/7)). Top to bottom:
-- **Headline:** "Quote on the spot. No waiting on the owner.", the subheadline, a **Try it** button and "Works in English and Spanish".
+- **Headline:** "Quote on the spot. No waiting on the owner.", the "Owner: Trent" line, the subheadline, a **Try it** button and "Works in English and Spanish".
 - **Three benefits:** no more site visits, no more underbids, you stay in control.
 - **How it works:** Snap photos → Review tasks → Send the price.
 - **Pricing:** "Every plan works on any phone, in English and Spanish.", then Crew $99/mo, Pro $199/mo (highlighted, "Most popular") and Fleet $349/mo, each with a **Try it** button.
 - **Closing strip:** "Ready to stop waiting on the owner?" with a final **Try it**.
-- **Footer:** "Owner: Trent".
 
-It uses the shared nav, `styles.css` and `data.js`, with a small `<style>` block in `landing.html` that only uses `styles.css` variables. After the first review I moved the Owner line to the footer and added two lines to the Crew card.
+It uses the shared nav, `styles.css` and `data.js`, with a small `<style>` block in `landing.html` that only uses `styles.css` variables. After the first review I moved the Owner line to a footer and added two lines to the Crew card. In a follow-up I moved the Owner line back to the top, directly under the `<h1>` in the same `.page__owner` style as `index.html` and `new-quote.html`, and removed the now-empty footer.
 
 ### How I tested it
 - Opened the page in Chromium (Playwright) and took full-page screenshots at desktop (1280px) and phone (iPhone 13) widths, then reviewed them.
 - Checked that all five **Try it** buttons link to `index.html`.
 - Checked that the page has no horizontal scroll at phone width and that cards and steps stack into one column.
 - Compared the nav markup with `index.html`: identical.
-- Checked there is one `<h1>` and an "Owner: Trent" line.
+- Checked there is one `<h1>` with the "Owner: Trent" line directly under it, matching the other pages.
 - Checked with `git status` that only `landing.html` and my notes files changed.
 
 ### Unfinished
@@ -69,4 +68,4 @@ It uses the shared nav, `styles.css` and `data.js`, with a small `<style>` block
 - **Colours and fonts are still a first pass:** `styles.css` says they need confirming before launch.
 - **CLAUDE.md still names Ryan as the integrator** instead of Caleb; Caleb is fixing it.
 - **The English/Spanish claim is copy only.** The page itself is English only.
-- **PR #7 is open,** waiting for review and merge.
+- **The Owner line follow-up PR is open,** waiting for review and merge. (PR #7 is merged.)
