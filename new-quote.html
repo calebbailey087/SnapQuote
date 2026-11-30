@@ -5,6 +5,140 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snap &amp; Quote - New quote</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* New quote screen only. Shared styles belong in styles.css (Ryan). */
+    .field-hint {
+      margin: -8px 0 12px;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+    .field-error {
+      margin: -8px 0 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-danger);
+    }
+    .input-suffix {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .input-suffix input {
+      flex: 1;
+    }
+    .input-suffix span {
+      margin-bottom: 12px;
+      color: var(--color-muted);
+      white-space: nowrap;
+    }
+    .condition-options {
+      border: none;
+      margin: 0 0 12px;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 600px) {
+      .condition-options { grid-template-columns: repeat(3, 1fr); }
+    }
+    .condition-options legend {
+      font-weight: 600;
+      margin-bottom: 4px;
+      padding: 0;
+    }
+    .condition-option {
+      display: block;
+      margin: 0;
+      padding: 12px 14px;
+      border: 2px solid var(--color-border);
+      border-radius: 10px;
+      background: var(--color-surface);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .condition-option small {
+      display: block;
+      font-weight: 400;
+      color: var(--color-muted);
+    }
+    .condition-option input {
+      width: auto;
+      margin: 0 8px 0 0;
+    }
+    .condition-option:has(input:checked) {
+      border-color: var(--color-primary);
+      background: var(--color-sage);
+    }
+    .photo-picker {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .photo-grid {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+    .photo-grid li {
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--color-surface);
+    }
+    .photo-grid .thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      background: var(--color-sage);
+      color: var(--color-muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 8px;
+    }
+    .photo-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-grid .thumb:has(img) {
+      padding: 0;
+    }
+    .photo-meta {
+      padding: 8px;
+    }
+    .photo-meta input {
+      margin: 0 0 6px;
+      padding: 6px 8px;
+      font-size: 0.9rem;
+    }
+    .photo-meta button {
+      font: inherit;
+      font-size: 0.85rem;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--color-danger);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .notice {
+      margin-top: 12px;
+      color: var(--color-muted);
+    }
+  </style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main">
@@ -23,10 +157,307 @@
   <main class="page">
     <h1>New quote</h1>
     <p class="page__owner">Owner: Steven</p>
+    <p class="muted">Enter the job details and snap a few photos. The AI uses them to suggest tasks and quantities on the next screen.</p>
 
-    <p class="muted">Placeholder. Screen 1 (Start): enter the address, lawn size and condition, and snap photos.</p>
+    <form id="quote-form" novalidate>
+      <div class="card">
+        <label for="sample-select">Start from a sample job <span class="muted">(optional)</span></label>
+        <select id="sample-select">
+          <option value="">New job (blank form)</option>
+        </select>
+        <p class="field-hint">Sample jobs are fake demo data. Use one to try the full flow while the photo AI is not connected.</p>
+      </div>
+
+      <div class="card">
+        <h2>Job details</h2>
+
+        <label for="customer">Customer name <span class="muted">(optional)</span></label>
+        <input id="customer" name="customer" type="text" autocomplete="off">
+
+        <label for="address">Property address</label>
+        <input id="address" name="address" type="text" autocomplete="off" required
+               aria-describedby="address-error">
+        <p class="field-error" id="address-error" hidden>Enter the property address.</p>
+
+        <label for="lawn-size">Lawn size</label>
+        <div class="input-suffix">
+          <input id="lawn-size" name="lawnSqFt" type="number" inputmode="numeric" min="1" step="1" required
+                 aria-describedby="lawn-size-hint lawn-size-error">
+          <span>sq ft</span>
+        </div>
+        <p class="field-hint" id="lawn-size-hint">Rough is fine. The crew can correct it on the review screen.</p>
+        <p class="field-error" id="lawn-size-error" hidden>Enter the lawn size in square feet.</p>
+
+        <fieldset class="condition-options" aria-describedby="condition-error">
+          <legend>Condition</legend>
+          <label class="condition-option">
+            <input type="radio" name="condition" value="Maintained"> Maintained
+            <small>Mowed regularly, light work</small>
+          </label>
+          <label class="condition-option">
+            <input type="radio" name="condition" value="Overgrown"> Overgrown
+            <small>Missed a few cuts, some cleanup</small>
+          </label>
+          <label class="condition-option">
+            <input type="radio" name="condition" value="Heavy"> Heavy
+            <small>Neglected, major clearing</small>
+          </label>
+        </fieldset>
+        <p class="field-error" id="condition-error" hidden>Pick the lawn condition.</p>
+      </div>
+
+      <div class="card">
+        <h2>Photos</h2>
+        <p class="muted">Snap the front lawn, the beds, hedges and any problem areas. Label each photo so the AI and the owner know what they're looking at.</p>
+
+        <input class="photo-picker" id="photo-input" type="file" accept="image/*" capture="environment" multiple>
+        <div class="actions">
+          <button type="button" class="btn btn--secondary" id="add-photo-btn">Snap or add photos</button>
+        </div>
+        <p class="field-error" id="photos-error" hidden style="margin-top: 8px;">Add at least one photo.</p>
+
+        <ul class="photo-grid" id="photo-grid" aria-live="polite"></ul>
+        <p class="notice" id="photo-count">No photos yet.</p>
+      </div>
+
+      <div class="card">
+        <div class="actions">
+          <button type="submit" class="btn">Analyze photos and review</button>
+          <button type="button" class="btn btn--secondary" id="clear-btn">Clear form</button>
+        </div>
+        <p class="notice" id="status-line" role="status"></p>
+      </div>
+    </form>
   </main>
 
   <script src="data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var data = window.SnapQuoteData;
+      var quotes = data.quotes;
+
+      var form = document.getElementById("quote-form");
+      var sampleSelect = document.getElementById("sample-select");
+      var customerInput = document.getElementById("customer");
+      var addressInput = document.getElementById("address");
+      var lawnInput = document.getElementById("lawn-size");
+      var photoInput = document.getElementById("photo-input");
+      var addPhotoBtn = document.getElementById("add-photo-btn");
+      var photoGrid = document.getElementById("photo-grid");
+      var photoCount = document.getElementById("photo-count");
+      var clearBtn = document.getElementById("clear-btn");
+      var statusLine = document.getElementById("status-line");
+
+      // Photos picked on this device. Each: { id, label, file?, url? }.
+      // Files stay in the browser; nothing is uploaded.
+      var photos = [];
+      var nextPhotoId = 1;
+
+      function esc(text) {
+        var div = document.createElement("div");
+        div.textContent = String(text);
+        return div.innerHTML;
+      }
+
+      function findQuote(id) {
+        for (var i = 0; i < quotes.length; i++) {
+          if (quotes[i].id === id) return quotes[i];
+        }
+        return null;
+      }
+
+      function releasePhoto(photo) {
+        if (photo.url) URL.revokeObjectURL(photo.url);
+      }
+
+      // ---------- Photos ----------
+
+      function renderPhotos() {
+        photoGrid.innerHTML = photos.map(function (photo, index) {
+          var thumb = photo.url
+            ? "<img src=\"" + photo.url + "\" alt=\"\">"
+            : "Sample photo";
+          return (
+            "<li>" +
+              "<div class=\"thumb\">" + thumb + "</div>" +
+              "<div class=\"photo-meta\">" +
+                "<input type=\"text\" data-photo=\"" + photo.id + "\" value=\"" + esc(photo.label) +
+                  "\" placeholder=\"What is this?\" aria-label=\"Label for photo " + (index + 1) + "\">" +
+                "<button type=\"button\" data-remove=\"" + photo.id + "\">Remove</button>" +
+              "</div>" +
+            "</li>"
+          );
+        }).join("");
+
+        photoCount.textContent = photos.length === 0
+          ? "No photos yet."
+          : photos.length + " photo" + (photos.length === 1 ? "" : "s") + " added.";
+        if (photos.length > 0) showError("photos-error", false);
+      }
+
+      function setPhotos(list) {
+        photos.forEach(releasePhoto);
+        photos = list;
+        renderPhotos();
+      }
+
+      addPhotoBtn.addEventListener("click", function () {
+        photoInput.click();
+      });
+
+      photoInput.addEventListener("change", function () {
+        Array.prototype.forEach.call(photoInput.files, function (file) {
+          photos.push({
+            id: "new-" + nextPhotoId++,
+            label: "",
+            file: file,
+            url: URL.createObjectURL(file)
+          });
+        });
+        photoInput.value = "";   // allow picking the same file again
+        renderPhotos();
+      });
+
+      photoGrid.addEventListener("input", function (event) {
+        var id = event.target.getAttribute("data-photo");
+        if (!id) return;
+        photos.forEach(function (photo) {
+          if (photo.id === id) photo.label = event.target.value;
+        });
+      });
+
+      photoGrid.addEventListener("click", function (event) {
+        var id = event.target.getAttribute("data-remove");
+        if (!id) return;
+        photos = photos.filter(function (photo) {
+          if (photo.id === id) { releasePhoto(photo); return false; }
+          return true;
+        });
+        renderPhotos();
+      });
+
+      // ---------- Sample jobs ----------
+
+      sampleSelect.innerHTML += quotes.map(function (q) {
+        return "<option value=\"" + esc(q.id) + "\">" + esc(q.id + " - " + q.address) + "</option>";
+      }).join("");
+
+      function setCondition(value) {
+        Array.prototype.forEach.call(form.elements.condition, function (radio) {
+          radio.checked = radio.value === value;
+        });
+      }
+
+      function clearForm() {
+        customerInput.value = "";
+        addressInput.value = "";
+        lawnInput.value = "";
+        setCondition("");
+        setPhotos([]);
+        ["address-error", "lawn-size-error", "condition-error", "photos-error"].forEach(function (id) {
+          showError(id, false);
+        });
+        statusLine.textContent = "";
+      }
+
+      function loadSample(id) {
+        var quote = findQuote(id);
+        if (!quote) { clearForm(); return; }
+        customerInput.value = quote.customer;
+        addressInput.value = quote.address;
+        lawnInput.value = quote.lawnSqFt;
+        setCondition(quote.condition);
+        setPhotos(quote.photos.map(function (p) {
+          return { id: "sample-" + p.id, label: p.label };
+        }));
+        statusLine.textContent = "Loaded sample job " + quote.id + ". Its photos are placeholders.";
+      }
+
+      sampleSelect.addEventListener("change", function () {
+        loadSample(sampleSelect.value);
+      });
+
+      clearBtn.addEventListener("click", function () {
+        sampleSelect.value = "";
+        clearForm();
+        addressInput.focus();
+      });
+
+      // ---------- Submit ----------
+
+      function showError(id, show) {
+        document.getElementById(id).hidden = !show;
+      }
+
+      // Hide a field's error as soon as the crew fixes it.
+      addressInput.addEventListener("input", function () {
+        if (addressInput.value.trim()) showError("address-error", false);
+      });
+      lawnInput.addEventListener("input", function () {
+        if (parseInt(lawnInput.value, 10) > 0) showError("lawn-size-error", false);
+      });
+      form.addEventListener("change", function (event) {
+        if (event.target.name === "condition") showError("condition-error", false);
+      });
+
+      function checkedCondition() {
+        var radio = form.querySelector("input[name='condition']:checked");
+        return radio ? radio.value : "";
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var address = addressInput.value.trim();
+        var lawnSqFt = parseInt(lawnInput.value, 10);
+        var condition = checkedCondition();
+
+        var errors = {
+          "address-error": !address,
+          "lawn-size-error": isNaN(lawnSqFt) || lawnSqFt <= 0,
+          "condition-error": !condition,
+          "photos-error": photos.length === 0
+        };
+        var firstBad = null;
+        Object.keys(errors).forEach(function (id) {
+          showError(id, errors[id]);
+          if (errors[id] && !firstBad) firstBad = id;
+        });
+        if (firstBad) {
+          statusLine.textContent = "Fix the highlighted fields to continue.";
+          var focusTarget = {
+            "address-error": addressInput,
+            "lawn-size-error": lawnInput,
+            "condition-error": form.elements.condition[0],
+            "photos-error": addPhotoBtn
+          }[firstBad];
+          focusTarget.focus();
+          return;
+        }
+
+        // Keep this job's details for the session (photo files stay on the device).
+        var draft = {
+          sampleId: sampleSelect.value || null,
+          customer: customerInput.value.trim(),
+          address: address,
+          lawnSqFt: lawnSqFt,
+          condition: condition,
+          photos: photos.map(function (p) { return { id: p.id, label: p.label.trim() }; })
+        };
+        try {
+          sessionStorage.setItem("snapquote.newQuote", JSON.stringify(draft));
+        } catch (e) { /* storage unavailable; the draft just isn't kept */ }
+
+        // The photo AI is not connected yet. Sample jobs open their own
+        // AI suggestions; new jobs open the review screen's default sample.
+        var target = draft.sampleId
+          ? "review.html?quote=" + encodeURIComponent(draft.sampleId)
+          : "review.html";
+        window.location.href = target;
+      });
+    })();
+  </script>
 </body>
 </html>
