@@ -409,7 +409,7 @@
         el("breakdown-body").innerHTML = result.lines.map(function (l) {
           var flag = l.confidence < LOW_CONFIDENCE
             ? ' <span class="badge badge--ai" title="AI confidence ' + Math.round(l.confidence * 100) +
-              '%">Check: AI ' + Math.round(l.confidence * 100) + "%</span>"
+              '% - check this task">AI ' + Math.round(l.confidence * 100) + "%</span>"
             : "";
           return "<tr>" +
             "<td>" + esc(l.label) + flag + "</td>" +
