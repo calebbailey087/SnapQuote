@@ -1,12 +1,12 @@
 # landing.html build plan
 
-Owner: Trent. Status: built in `landing.html` (PR #7).
+Owner: Trent. Status: built in `landing.html` (PR #7, merged). Owner line moved to the top in a follow-up PR.
 
 ## Ground rules
 
 - Only `landing.html` changes. No edits to `styles.css`, `data.js`, `CLAUDE.md` or other pages.
 - Keep the shared parts exactly as they are: `<link rel="stylesheet" href="styles.css">` in `<head>`, the nav bar markup from `index.html`, and `<script src="data.js"></script>` at the end of `<body>`.
-- The page keeps an `<h1>` heading and an `Owner: Trent` line, placed in a small footer at the bottom of the page.
+- The page keeps an `<h1>` heading and an `Owner: Trent` line directly under the `<h1>`, the same spot and `.page__owner` style as `index.html` and `new-quote.html`.
 - Page-specific styles go in one small `<style>` block in `<head>`, using only `styles.css` variables (`--color-*`, `--font-*`, `--radius`, `--radius-pill`, `--gutter`, `--max-width`). No new colours or fonts.
 - Reuse existing classes where they fit: `.page`, `.page__owner`, `.card`, `.btn`, `.btn--secondary`, `.badge`, `.muted`.
 - Feel: clean and simple, like Jobber's landscaping page, in our forest green and cream theme. No copied branding, images or text.
@@ -24,6 +24,7 @@ Shared markup copied unchanged from `index.html`. No "Try it" is added here, sin
 
 ### 2. Headline (hero)
 - `<h1>`: "Quote on the spot. No waiting on the owner."
+- `Owner: Trent` line (`.page__owner`) directly under the `<h1>`, as on the other pages. No extra styling.
 - Subheadline: "Crew leads snap a few photos, and Snap & Quote turns them into a priced time estimate in under a minute, using your own production rates."
 - Button: **Try it** (filled `.btn`) → `index.html`
 - Small line under the button: "Works in English and Spanish"
@@ -58,10 +59,7 @@ No buttons.
 - Line: "Ready to stop waiting on the owner?"
 - Button: **Try it** (filled `.btn`) → `index.html`
 
-### 7. Footer
-- `Owner: Trent` (`.page__owner`), small and centred, above a thin divider.
-
-### 8. Script
+### 7. Script
 `<script src="data.js"></script>` at the end of `<body>`, unchanged.
 
 ## Every button
@@ -80,11 +78,11 @@ Nav links stay as they are (Home, Landing, New quote, Review, Price).
 
 1. Replace the placeholder in `<main>`, keeping the head, nav and `data.js` script exactly as they are.
 2. Add the `<style>` block with the layout pieces: hero spacing, 3-column grid (1 column on phones), steps strip, featured card, closing strip.
-3. Build the headline section with its button and the English/Spanish line.
+3. Build the headline section with the Owner line, its button and the English/Spanish line.
 4. Build the three benefit cards.
 5. Build the How it works strip.
 6. Build the pricing intro line and three pricing cards, with Pro highlighted.
-7. Build the closing strip and the footer with the Owner line.
-8. Check: all 5 "Try it" buttons go to `index.html`, the nav matches `index.html` exactly, there's one `<h1>` and an Owner line in the footer, and only `landing.html` changed (`git status`).
+7. Build the closing strip.
+8. Check: all 5 "Try it" buttons go to `index.html`, the nav matches `index.html` exactly, there's one `<h1>` and an Owner line directly under it, and only `landing.html` changed (`git status`).
 9. Screenshot at desktop and phone widths in a browser and share them with Trent. Nothing is committed yet.
 10. After Trent approves: commit, push `claude/optimistic-ptolemy-hbjg89`, and open a new pull request for `landing.html` (#4 is already merged).
