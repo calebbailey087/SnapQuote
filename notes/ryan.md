@@ -6,4 +6,9 @@ Ryan · Data & shared styles owner · I own styles.css and data.js.
 A: 10 quotes: 5 `draft`, 2 `needs-approval` (both over $1,500), 2 `sent`, 1 `approved`.
 
 **Q2. Keep the 3 existing quotes (Q-1001 to Q-1003) and add 7 new ones (Q-1004 to Q-1010)?**
+A: Yes. Keep Q-1001 to Q-1003 (Q-1001 stays first, since review.html and price.html open the first quote by default), make Q-1003's job bigger so it really is over $1,500, and add Q-1004 to Q-1010.
+
+_QA note:_ review.html reads `?quote=` but price.html reads `?id=`, so a link from one won't open the same quote on the other. Report to Caleb and Tyler.
+
+**Q3. Keep the company rates as they are ($95 per crew-hour, 35% margin, $1,500 approval limit, the same 6 task types)?**
 A: _(waiting)_
