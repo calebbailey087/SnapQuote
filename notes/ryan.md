@@ -20,4 +20,6 @@ A: Yes. About 6 quotes mostly high (0.80 to 0.97) with one task at 0.55 to 0.69;
 A: Yes. Customers stay "Sample Customer D, E…"; made-up streets in Springfield; photos are labels only (no image files); lawn sizes from 2,500 to 15,000 sq ft.
 
 **Q6. Add any new fields to each quote (for example a date or crew lead name), or keep exactly the fields that exist today?**
-A: _(waiting)_
+A: Keep exactly today's fields. New fields wouldn't show anywhere without the page owners changing their code.
+
+Build plan: see `notes/ryan-plan.md`.
