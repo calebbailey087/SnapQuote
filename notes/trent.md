@@ -44,21 +44,21 @@ Options: (a) build and show screenshots, no commit, (b) same, then after approva
 
 ### What I built
 `landing.html`, the landing page for owners of 10–40 person lawn companies deciding whether to try Snap & Quote ([PR #7](https://github.com/calebbailey087/SnapQuote/pull/7)). Top to bottom:
-- **Owner line:** "Owner: Trent", left-aligned just above the headline card, same as the other pages.
-- **Headline:** "Quote on the spot. No waiting on the owner.", the subheadline, a **Try it** button and "Works in English and Spanish".
+- **Page title and Owner line:** "Why Snap & Quote" as the page's only `<h1>`, with "Owner: Trent" right under it, in the same spot and style as `index.html`.
+- **Headline card:** "Quote on the spot. No waiting on the owner." (an `<h2>`, styled large), the subheadline, a **Try it** button and "Works in English and Spanish".
 - **Three benefits:** no more site visits, no more underbids, you stay in control.
 - **How it works:** Snap photos → Review tasks → Send the price.
 - **Pricing:** "Every plan works on any phone, in English and Spanish.", then Crew $99/mo, Pro $199/mo (highlighted, "Most popular") and Fleet $349/mo, each with a **Try it** button.
 - **Closing strip:** "Ready to stop waiting on the owner?" with a final **Try it**.
 
-It uses the shared nav, `styles.css` and `data.js`, with a small `<style>` block in `landing.html` that only uses `styles.css` variables. After the first review I moved the Owner line to a footer and added two lines to the Crew card. In a follow-up I moved the Owner line back to the top and removed the now-empty footer, then placed it just above the headline card so it's left-aligned in the same `.page__owner` markup and style as `index.html` and `new-quote.html`.
+It uses the shared nav, `styles.css` and `data.js`, with a small `<style>` block in `landing.html` that only uses `styles.css` variables. After the first review I moved the Owner line to a footer and added two lines to the Crew card. In a follow-up I moved the Owner line back to the top and removed the now-empty footer, then placed it just above the headline card so it's left-aligned in the same `.page__owner` markup and style as `index.html` and `new-quote.html`. Finally I added a "Why Snap & Quote" `<h1>` page title above it to match the top of `index.html`, and made the card's headline an `<h2>` so the page has only one `<h1>`.
 
 ### How I tested it
 - Opened the page in Chromium (Playwright) and took full-page screenshots at desktop (1280px) and phone (iPhone 13) widths, then reviewed them.
 - Checked that all five **Try it** buttons link to `index.html`.
 - Checked that the page has no horizontal scroll at phone width and that cards and steps stack into one column.
 - Compared the nav markup with `index.html`: identical.
-- Checked there is one `<h1>`, and that the "Owner: Trent" line has the same markup, position, size, colour and alignment as on `index.html` and `new-quote.html`.
+- Checked there is one `<h1>`, and that the page title and "Owner: Trent" line have the same position, size, weight, font, colour and alignment as on `index.html`, with a side-by-side screenshot.
 - Checked with `git status` that only `landing.html` and my notes files changed.
 
 ### Unfinished
@@ -69,4 +69,4 @@ It uses the shared nav, `styles.css` and `data.js`, with a small `<style>` block
 - **Colours and fonts are still a first pass:** `styles.css` says they need confirming before launch.
 - **CLAUDE.md still names Ryan as the integrator** instead of Caleb; Caleb is fixing it.
 - **The English/Spanish claim is copy only.** The page itself is English only.
-- **The left-aligned Owner line is waiting for review.** [PR #7](https://github.com/calebbailey087/SnapQuote/pull/7) (the page) and [PR #9](https://github.com/calebbailey087/SnapQuote/pull/9) (Owner line moved to the top, centred under the headline) are merged. Moving it above the headline card is in a newer pull request that still needs review and merge.
+- **The page title change is waiting for review.** [PR #7](https://github.com/calebbailey087/SnapQuote/pull/7) (the page), [PR #9](https://github.com/calebbailey087/SnapQuote/pull/9) (Owner line moved to the top) and [PR #11](https://github.com/calebbailey087/SnapQuote/pull/11) (Owner line left-aligned above the card) are merged. The "Why Snap & Quote" title is pushed to my branch but not yet in a pull request.
