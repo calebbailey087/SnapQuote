@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snap &amp; Quote - Blog</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Blog page only. Uses styles.css variables; no new colours or fonts. */
+    .post { max-width: 42em; }
+    .post__meta { color: var(--color-bark); font-size: 0.9rem; margin: 0 0 8px; }
+    .post h2 { margin-top: 1.6em; }
+    .post__formula {
+      background: var(--color-sage);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-weight: 600;
+    }
+    .post__callout {
+      border-left: 4px solid var(--color-accent);
+      background: var(--color-surface);
+      padding: 12px 16px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .post ol, .post ul { padding-left: 1.3em; }
+    .post li + li { margin-top: 4px; }
+    .post .table-wrap { overflow-x: auto; }
+    .post td:last-child, .post th:last-child { text-align: right; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <div class="site-nav__inner">
+      <a class="site-nav__brand" href="index.html">Snap &amp; Quote</a>
+      <ul class="site-nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="landing.html">Landing</a></li>
+        <li><a href="new-quote.html">New quote</a></li>
+        <li><a href="review.html">Review</a></li>
+        <li><a href="price.html">Price</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page">
+    <h1>Blog</h1>
+    <p class="page__owner">Owner: Ryan</p>
+
+    <article class="post card">
+      <p class="post__meta">Price for profit · For owners · 5 minute read</p>
+      <h2 style="margin-top:0">Stop Guessing: How to Price Lawn Jobs From Your Own Production Rates</h2>
+
+      <p>Most lawn and landscape owners price jobs the same way: walk the property, look at the hedges, and say a number that feels right. Sometimes it is right. But when it's wrong, you rarely find out until the crew is three hours into a two-hour job.</p>
+
+      <p>Here's the fix, and it's simpler than it sounds: <strong>price from your own production rates, not from your gut.</strong></p>
+
+      <h2>What's a production rate?</h2>
+      <p>A production rate is how long <em>your</em> crew takes to do one unit of a task: one square foot of mulch, one linear foot of hedge, one square foot of mowing. It's not an industry average. It's your crew, your equipment and your properties.</p>
+      <p>Once you know your rates, pricing becomes math instead of guessing:</p>
+      <p class="post__formula">Time × your crew rate + materials + your margin = the price</p>
+
+      <h2>A real example: hedge trimming</h2>
+      <p>Say you've been quoting hedge trimming at a flat-feeling $200 "for a normal row." Here's how to find out what it actually costs you.</p>
+
+      <p><strong>Step 1: Track your last five hedge jobs.</strong> Write down two things for each: how many linear feet of hedge, and how many crew-hours it took. Let's say across five jobs, your crews trimmed 600 feet in 6 crew-hours.</p>
+
+      <p><strong>Step 2: Find your rate.</strong> 6 hours ÷ 600 feet = <strong>1 crew-hour per 100 feet.</strong> That's your production rate for hedges.</p>
+
+      <p><strong>Step 3: Price the next job.</strong> A customer has 250 feet of hedge.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line</th><th>Math</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Time</td><td>250 ft ÷ 100 ft per crew-hour</td><td>2.5 crew-hours</td></tr>
+            <tr><td>Labor cost</td><td>2.5 × $95 per crew-hour</td><td>$237.50</td></tr>
+            <tr><td>Margin</td><td>$237.50 × 35%</td><td>$83.13</td></tr>
+            <tr><td><strong>Price</strong></td><td></td><td><strong>$321</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="post__callout">That "normal row" you'd have quoted at $200 actually costs you $237.50 to do. <strong>You'd have lost $37.50 on the job</strong>, and you'd have been glad you got it. Multiply that across every hedge job in a season. This is how busy companies stay broke.</p>
+
+      <h2>Do this for every task you sell</h2>
+      <p>Repeat the same three steps for your most common services:</p>
+      <ul>
+        <li><strong>Mowing</strong>: per square foot</li>
+        <li><strong>Edging</strong>: per linear foot</li>
+        <li><strong>Mulch beds</strong>: per square foot, plus the cost of mulch per square foot</li>
+        <li><strong>Leaf cleanup</strong>: per square foot</li>
+        <li><strong>Overgrowth clearing</strong>: per square foot</li>
+      </ul>
+      <p>You don't need perfect data. Five jobs per task is enough to start, and the numbers get better every month you track them.</p>
+
+      <h2>The bonus: anyone can price the job</h2>
+      <p>Here's the part most owners miss. Once pricing is math, <strong>you don't have to be the one doing it.</strong> A crew lead standing in the yard can measure the beds, apply your rates, and give the customer a price before they leave the driveway. You get your evenings back, and the customer gets an answer while they're still ready to say yes.</p>
+      <p>Two rules keep you in control:</p>
+      <ol>
+        <li><strong>Your crew uses your rates, not theirs.</strong> Rates live in one place, and only you change them.</li>
+        <li><strong>Set an approval limit.</strong> Any quote over, say, $1,500 comes to you before the customer sees it.</li>
+      </ol>
+
+      <h2>Start this week</h2>
+      <p>Pick your top three services. Pull the last five jobs for each. Calculate your rates. Then re-price one job you quoted last month and see what you really made.</p>
+
+      <hr>
+      <p class="muted">We built <strong>Snap &amp; Quote</strong> to do this math for you: crew leads snap a few photos, and it suggests the tasks and prices them from your own production rates, in under a minute. Owners set the rates and the approval limit.</p>
+      <p><a class="btn" href="landing.html">See how it works</a></p>
+    </article>
+  </main>
+
+  <script src="data.js"></script>
+</body>
+</html>
