@@ -19,6 +19,7 @@ Snap & Quote helps residential lawn and landscape maintenance companies give cus
 | new-quote.html | Steven | Screen 1 (Start) |
 | review.html | Caleb | Screen 2 (Core job) |
 | price.html | Tyler | Screen 3 (Result) |
+| blog.html | Ryan | Marketing blog post |
 | styles.css | Ryan | Shared styles, used by every page |
 | data.js | Ryan | Sample records and production rates, used by every page |
 | CLAUDE.md | Shared | Project notes; change through a pull request |
